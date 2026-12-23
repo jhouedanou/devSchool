@@ -52,7 +52,14 @@ export async function creerEditeur(conteneur, { valeur, type, auChangement, auLa
     },
   });
   if (auChangement) cm.on('change', () => auChangement(cm.getValue()));
+  let surlignee = null;
   return {
+    /** Met en avant une ligne (1 = première). 0 : aucune. */
+    surligner: (ligne) => {
+      if (surlignee) cm.removeLineClass(surlignee, 'background', 'ligne-active');
+      surlignee = ligne ? cm.addLineClass(ligne - 1, 'background', 'ligne-active') : null;
+      if (ligne) cm.scrollIntoView({ line: ligne - 1, ch: 0 }, 40);
+    },
     getValue: () => cm.getValue(),
     setValue: (v) => cm.setValue(v),
     focus: () => cm.focus(),
@@ -84,6 +91,7 @@ function editeurSimple(conteneur, { valeur, auChangement, auLancement, lectureSe
   });
   conteneur.appendChild(zone);
   return {
+    surligner: () => {},
     getValue: () => zone.value,
     setValue: (v) => { zone.value = v; },
     focus: () => zone.focus(),

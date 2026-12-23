@@ -105,6 +105,7 @@ Ajoute `demo` après le langage. Le bloc devient un éditeur avec son résultat.
 - Ajoute `erreur` (```` ```js demo erreur ````) si l'exemple doit planter : le vérificateur le sait.
 - `fetch('/api/…')` répond avec l'API simulée (`app/runner/api-simulee.js`), sans internet.
 - Une boucle infinie est arrêtée, avec un message clair.
+- Le bouton « Pas à pas » (exemples `js`) est automatique. Il enregistre au plus 400 étapes : garde des exemples courts.
 - Vue : pour écrire plusieurs composants dans un exemple, déclare-les dans le script avec un `template` en texte. Un `<script setup>` vide est ignoré par le compilateur : mets-y au moins un commentaire.
 
 ## 4. Quiz (`quiz/<id-lecon>.js`)

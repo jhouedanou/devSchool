@@ -132,6 +132,8 @@ const total = montants.reduce((somme, m) => {
 console.log('Total :', total)
 ```
 
+Si tu ne fais qu'un seul « Pas à pas » dans cette leçon, fais celui-ci : `somme` et `m` changent à chaque tour.
+
 - 1er paramètre : le résultat jusqu'ici.
 - 2e paramètre : l'élément en cours.
 - À la fin : la valeur de départ. **Ne l'oublie jamais.**

@@ -116,6 +116,8 @@ export function icone(nom) {
     fleche: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     retour: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
     lecture: '<path d="M7 4.5v15l12-7.5z"/>',
+    pause: '<path d="M8 5v14M16 5v14"/>',
+    pas: '<path d="M5 6h9M5 12h5M5 18h9M15 9l4 3-4 3"/>',
     temps: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     ampoule: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
     oeil: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',

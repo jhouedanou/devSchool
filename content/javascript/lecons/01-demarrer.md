@@ -49,6 +49,11 @@ console.log('2. Je bois un café')
 console.log('3. Je code')
 ```
 
+Pour **voir** cet ordre, clique sur « Pas à pas ». Le code s'exécute une ligne à la fois. La ligne surlignée est celle qui va s'exécuter.
+
+> [!TIP]
+> Garde ce bouton en tête. Dans les prochaines leçons, il montre aussi la valeur de chaque variable. C'est le meilleur outil quand tu ne comprends pas un résultat.
+
 > [!DEFI]
 > Échange deux lignes, puis relance. Le résultat suit l'ordre des lignes.
 

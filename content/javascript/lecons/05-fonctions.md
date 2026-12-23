@@ -39,6 +39,8 @@ console.log(total)
 console.log(prixTtc(500) + prixTtc(200))
 ```
 
+Avec « Pas à pas », tu vois l'exécution **entrer** dans la fonction, puis en **sortir** avec le résultat.
+
 ### Afficher n'est pas retourner
 
 C'est la confusion la plus courante. `console.log` **montre** une valeur au développeur. `return` **donne** la valeur au programme.

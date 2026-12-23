@@ -19,6 +19,12 @@ Une **barre de progression** reste en haut de toutes les pages : un segment par 
 | React | 11 leçons, 13 exercices, 8 TP |
 | Laravel | 10 leçons, 6 TP |
 
+Pour t'aider à comprendre :
+
+- **Pas à pas** : chaque exemple JavaScript peut s'exécuter ligne par ligne, avec la valeur des variables à chaque étape ;
+- les erreurs courantes sont expliquées en français ;
+- **Ctrl + K** (ou `/`) ouvre la recherche : leçons, quiz, exercices et projets.
+
 Ta progression est enregistrée dans ton navigateur (`localStorage`). Tu peux l'exporter et l'importer depuis la page « Ma progression ».
 
 ## Lancer le site

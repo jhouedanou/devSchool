@@ -68,6 +68,8 @@ for (let i = 1; i <= 100; i++) {
 console.log('Somme de 1 à 100 :', somme)
 ```
 
+Lance « Pas à pas » et regarde `somme` grandir à chaque tour.
+
 > [!DEFI]
 > Mets `let somme = 0` à l'intérieur de la boucle. Pourquoi y a-t-il une erreur ? La variable n'existe plus après l'accolade `}`.
 

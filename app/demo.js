@@ -3,6 +3,7 @@
 import { html, icone, echapper } from './util.js';
 import { creerEditeur } from './editeur.js';
 import { Apercu } from './execution.js';
+import { LecteurPas, observer, PAS_MAX } from './pas-a-pas.js';
 
 const LIBELLES = { js: 'JavaScript', html: 'Page HTML', vue: 'Composant Vue' };
 const DUREE_MAX = 15000;     // un exemple JS tourne au plus 15 s
@@ -37,9 +38,10 @@ class Demo {
     this.nbLogs = 0;
     el.innerHTML = html`
       <div class="editeur-barre">
-        <span class="editeur-fichier">${icone('code')}Exemple interactif · ${LIBELLES[this.type] || ''}</span>
+        <span class="editeur-fichier">${icone('code')}<span>Exemple interactif · ${LIBELLES[this.type] || ''}</span></span>
         <div class="editeur-actions">
           <button type="button" class="bouton bouton-discret" data-demo="reinit" title="Remettre le code de départ">${icone('reinit')}<span>Réinitialiser</span></button>
+          ${this.type === 'js' ? html`<button type="button" class="bouton bouton-discret" data-demo="pas" title="Exécuter ligne par ligne">${icone('pas')}<span>Pas à pas</span></button>` : ''}
           <button type="button" class="bouton bouton-principal" data-demo="lancer">${icone('lecture')}<b>Exécuter</b></button>
         </div>
       </div>
@@ -48,11 +50,13 @@ class Demo {
         <p class="demo-etat discret" role="status">Modifie le code, puis clique sur « Exécuter » (ou Ctrl + Entrée).</p>
         <div class="demo-cadre cadre-apercu-conteneur" hidden></div>
         <ol class="console" aria-live="polite" hidden></ol>
+        <div class="pas" hidden></div>
       </div>`.s;
     this.etat = el.querySelector('.demo-etat');
     this.cadre = el.querySelector('.demo-cadre');
     this.console = el.querySelector('.console');
     el.querySelector('[data-demo="lancer"]').addEventListener('click', () => this.lancer());
+    el.querySelector('[data-demo="pas"]')?.addEventListener('click', () => this.lancerPas());
     el.querySelector('[data-demo="reinit"]').addEventListener('click', () => {
       this.preparer().then(() => { this.editeur.setValue(this.depart); this.lancer(); });
     });
@@ -60,7 +64,7 @@ class Demo {
 
   preparer() {
     this.preparation ||= creerEditeur(this.el.querySelector('.demo-editeur'), {
-      valeur: this.depart, type: this.type, auLancement: () => this.lancer(),
+      valeur: this.depart, type: this.type, auLancement: () => this.lancer(), auChangement: () => this.fermerPas(),
     }).then((ed) => {
       if (this.detruit) { ed.detruire(); return; }
       this.editeur = ed;
@@ -71,15 +75,64 @@ class Demo {
   async lancer() {
     await this.preparer();
     if (this.detruit) return;
-    this.arreter();
-    this.nbLogs = 0;
-    this.console.innerHTML = '';
-    this.console.hidden = true;
+    this.vider();
     this.dire('Exécution…');
     const code = this.editeur.getValue();
     if (this.type === 'js') this.lancerJs(code);
     else if (this.type === 'html') this.lancerHtml(code);
     else this.lancerVue(code);
+  }
+
+  vider() {
+    this.arreter();
+    this.arreter = () => {};
+    this.fermerPas();
+    this.nbLogs = 0;
+    this.console.innerHTML = '';
+    this.console.hidden = true;
+  }
+
+  fermerPas() {
+    this.lecteur?.detruire();
+    this.lecteur = null;
+  }
+
+  /** Enregistre l'exécution, puis ouvre le lecteur étape par étape. */
+  async lancerPas() {
+    await this.preparer();
+    if (this.detruit) return;
+    this.vider();
+    this.dire('Enregistrement des étapes…');
+    let code;
+    try {
+      code = await observer(this.editeur.getValue());
+    } catch (e) {
+      const texte = String(e.message).replace(/^[^:]*exemple\.js: /, '');
+      this.log('error', texte, globalThis.expliquerErreur?.(texte) || 'Corrige la syntaxe à la ligne indiquée, puis relance.');
+      this.dire('Il y a une erreur de syntaxe.', true);
+      return;
+    }
+    if (this.detruit) return;
+    const worker = new Worker('app/runner/worker-js.js');
+    const logs = [];
+    let fini = false;
+    const terminer = (pas, tronque) => {
+      if (fini) return;
+      fini = true;
+      arreter();
+      if (!pas.length) { this.dire('Rien à montrer : écris au moins une instruction.'); return; }
+      this.dire('Avance avec les flèches, ou déplace le curseur.');
+      this.lecteur = new LecteurPas(this.el.querySelector('.pas'), { pas, logs, tronque }, this.editeur);
+    };
+    const garde = setTimeout(() => { if (!fini) { arreter(); this.dire('Exécution trop longue pour le pas à pas. Utilise « Exécuter ».', true); } }, 8000);
+    const arreter = () => { clearTimeout(garde); worker.terminate(); };
+    worker.onmessage = ({ data: m }) => {
+      if (m.type === 'log') logs.push(m);
+      if (m.type === 'erreur') logs.push({ niveau: 'error', texte: m.texte.replace(/ \(ligne \d+\)$/, '') + (m.explication ? `\n${m.explication}` : '') });
+      if (m.type === 'trace') terminer(m.pas, m.tronque);
+    };
+    worker.postMessage({ code, pasMax: PAS_MAX });
+    this.arreter = arreter;
   }
 
   dire(texte, erreur = false) {
@@ -169,6 +222,7 @@ class Demo {
   detruire() {
     this.detruit = true;
     this.arreter();
+    this.fermerPas();
     this.editeur?.detruire();
   }
 }

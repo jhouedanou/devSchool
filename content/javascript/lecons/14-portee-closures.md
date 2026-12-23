@@ -80,6 +80,8 @@ console.log(compteurB()) // 1 : son propre sac à dos
 console.log(typeof compte) // undefined : personne ne peut tricher
 ```
 
+Essaie « Pas à pas » : `compte` réapparaît à chaque appel, alors que `creerCompteur` est terminée depuis longtemps.
+
 Image : la fonction part avec un sac à dos. Dedans, il y a `compte`. Chaque appel de `creerCompteur` prépare un nouveau sac.
 
 ### À quoi ça sert ?
