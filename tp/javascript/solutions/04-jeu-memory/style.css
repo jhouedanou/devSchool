@@ -1,0 +1,9 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; background: #2b1b3d; color: #f6eefc; }
+main { max-width: 440px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: baseline; }
+#plateau { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 12px 0 18px; }
+.carte { aspect-ratio: 1; font-size: 2rem; border: 0; border-radius: 12px; background: #5a3a7e; color: #cdb3e6; cursor: pointer; }
+.carte.visible { background: #fdf6ff; }
+.carte.trouvee { background: #b9e6c3; cursor: default; }
+#victoire { font-size: 1.25rem; font-weight: 700; }
+#rejouer { font: inherit; padding: 10px 16px; border-radius: 8px; border: 0; background: #ffc94d; cursor: pointer; }

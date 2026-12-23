@@ -26,6 +26,14 @@ function ecrire() {
   window.dispatchEvent(new CustomEvent('progression'));
 }
 
+/** Relit la progression si elle a changé dans un autre onglet. */
+export function recharger(cleModifiee) {
+  if (cleModifiee !== CLE) return false;
+  const avant = JSON.stringify({ ...etat, derniere: null });
+  etat = lire();
+  return JSON.stringify({ ...etat, derniere: null }) !== avant;
+}
+
 const cle = (p, id) => `${p}/${id}`;
 const maintenant = () => new Date().toISOString();
 
@@ -115,6 +123,20 @@ export function statsParcours(p) {
     pourcentage: total ? Math.round((faits / total) * 100) : 0,
     examen: resultatExamen(p.id),
   };
+}
+
+/** Avancement d'un groupe de leçons (leçons lues, quiz, exercices et TP liés). */
+export function statsLecons(p, lecons) {
+  let total = 0;
+  let faits = 0;
+  const compter = (ok) => { total++; if (ok) faits++; };
+  for (const l of lecons) {
+    compter(estLue(p.id, l.id));
+    compter(quizReussi(p.id, l.id));
+    l.exercices.forEach((e) => compter(exerciceReussi(p.id, e)));
+    l.tps.forEach((t) => compter(tpFait(p.id, t)));
+  }
+  return { total, faits, pourcentage: total ? Math.round((faits / total) * 100) : 0 };
 }
 
 /** Prochaine chose à faire dans un parcours (ou null si tout est fait). */

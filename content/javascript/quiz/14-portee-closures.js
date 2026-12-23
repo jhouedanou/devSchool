@@ -1,0 +1,53 @@
+export default [
+  {
+    type: 'unique',
+    question: "Qu'est-ce qu'une closure ?",
+    choix: [
+      'Une fonction qui garde accès aux variables de son lieu de naissance',
+      'Une fonction qui se ferme après un appel',
+      'Une façon de cacher un fichier',
+    ],
+    reponse: 0,
+    explication: 'La fonction garde son « sac à dos » de variables, même après la fin de la fonction qui l\'a créée.',
+  },
+  {
+    type: 'unique',
+    question: "Qu'affiche la dernière ligne ?",
+    code: 'const creer = () => { let n = 0; return () => ++n }\nconst a = creer()\nconst b = creer()\na(); a()\nconsole.log(b())',
+    langage: 'js',
+    choix: ['1', '2', '3'],
+    reponse: 0,
+    explication: 'Chaque appel de `creer` prépare une nouvelle variable `n`. `a` et `b` sont indépendants.',
+  },
+  {
+    type: 'unique',
+    question: "Qu'affiche ce code ?",
+    code: "const x = 'dehors'\nfunction f() { const x = 'dedans' }\nf()\nconsole.log(x)",
+    langage: 'js',
+    choix: ['dedans', 'dehors', 'Une erreur'],
+    reponse: 1,
+    explication: 'Ce sont deux variables différentes, chacune dans sa boîte.',
+  },
+  {
+    type: 'unique',
+    question: 'Que vaut `this` dans `voiture.demarrer()` (fonction normale) ?',
+    choix: ['voiture', 'demarrer', 'undefined'],
+    reponse: 0,
+    explication: "`this` est l'objet à gauche du point au moment de l'appel.",
+  },
+  {
+    type: 'texte',
+    question: 'Complète pour arrêter le minuteur.',
+    code: 'const id = setInterval(tic, 1000)\n____(id)',
+    langage: 'js',
+    acceptees: ['clearinterval'],
+    explication: '`clearInterval` arrête `setInterval`. `clearTimeout` annule `setTimeout`.',
+  },
+  {
+    type: 'unique',
+    question: 'Pourquoi utiliser une fonction fléchée dans `setTimeout` à l\'intérieur d\'une méthode ?',
+    choix: ['Elle est plus rapide', 'Elle garde le `this` de la méthode', 'setTimeout refuse les autres'],
+    reponse: 1,
+    explication: 'Une fléchée n\'a pas son propre `this` : elle utilise celui de la méthode.',
+  },
+];

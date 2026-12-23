@@ -231,6 +231,34 @@ Cela marche pour des cas simples. Pour un vrai état global (panier, utilisateur
 > [!TIP]
 > La bibliothèque **VueUse** propose plus de 200 composables prêts à l'emploi (`useLocalStorage`, `useMouse`, `useDebounceFn`…). Regarde son code : c'est une bonne source d'exemples.
 
+## Essaie : deux compteurs indépendants
+
+Chaque appel du composable crée son propre état. C'est une closure, comme dans la [leçon JavaScript](#/javascript/lecon/14-portee-closures).
+
+```vue demo
+<script>
+import { computed, ref } from 'vue'
+
+// Normalement : src/composables/useCompteur.js
+export function useCompteur(depart = 0, pas = 1) {
+  const compte = ref(depart)
+  const double = computed(() => compte.value * 2)
+  const avancer = () => { compte.value += pas }
+  return { compte, double, avancer }
+}
+</script>
+
+<script setup>
+const { compte: a, double: doubleA, avancer: avancerA } = useCompteur()
+const { compte: b, avancer: avancerB } = useCompteur(100, 10)
+</script>
+
+<template>
+  <p>A : {{ a }} (double : {{ doubleA }}) <button @click="avancerA">+1</button></p>
+  <p>B : {{ b }} <button @click="avancerB">+10</button></p>
+</template>
+```
+
 ## Pièges fréquents
 
 - **Créer la ref en dehors de la fonction** par erreur : tous les composants partagent alors le même état.

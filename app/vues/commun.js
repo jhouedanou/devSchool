@@ -1,5 +1,6 @@
 // Morceaux d'interface partagés.
 import { html, icone, duree, NIVEAUX } from '../util.js';
+import { modulesParcours } from '../donnees.js';
 import * as prog from '../progression.js';
 
 export function barre(pourcentage, libelle = '') {
@@ -45,9 +46,9 @@ export function sommaire(p, actif = {}) {
 function contenuSommaire(p, actif) {
   return html`
     <a class="sommaire-parcours" href="#/${p.id}"><span class="point"></span>${p.titre}<small>${p.version}</small></a>
-    <p class="sommaire-titre">Leçons</p>
+    ${modulesParcours(p).map((m) => html`<p class="sommaire-titre">${m.titre}</p>
     <ol class="sommaire-lecons">
-      ${p.lecons.map((l) => {
+      ${m.lecons.map((l) => {
         const lue = prog.estLue(p.id, l.id);
         const quizOk = prog.quizReussi(p.id, l.id);
         const courant = actif.lecon === l.id;
@@ -62,13 +63,13 @@ function contenuSommaire(p, actif) {
           </ul>` : ''}
         </li>`;
       })}
-    </ol>
-    ${p.tps.length ? html`<p class="sommaire-titre">Travaux pratiques</p>
+    </ol>`)}
+    ${p.tps.length ? html`<p class="sommaire-titre">${p.atelier ? 'Projets' : 'TP et projets'}</p>
     <ol class="sommaire-tps">
       ${p.tps.map((t) => html`<li class="${actif.tp === t.id ? 'courant' : ''}"><a href="#/${p.id}/tp/${t.id}">
         <span class="numero ${prog.tpFait(p.id, t.id) ? 'fait' : ''}">${prog.tpFait(p.id, t.id) ? icone('ok') : icone('tp')}</span><span>${t.titre}</span></a></li>`)}
     </ol>
-    <a class="sommaire-lien" href="#/${p.id}/installation">${icone('dossier')}Installer le projet de TP</a>` : ''}
+    <a class="sommaire-lien" href="#/${p.id}/installation">${icone('dossier')}${p.atelier ? 'Travailler sur les projets' : 'Installer le projet de TP'}</a>` : ''}
     <a class="sommaire-lien" href="#/${p.id}/examen">${icone('examen')}Examen final</a>
   `;
 }
@@ -77,7 +78,7 @@ export function carteTp(p, t) {
   const fait = prog.tpFait(p.id, t.id);
   return html`<a class="carte-tp ${fait ? 'fait' : ''}" href="#/${p.id}/tp/${t.id}">
     <div class="carte-tp-haut">
-      <span class="etiquette">${icone('tp')}TP ${t.id.split('-')[0]}</span>
+      <span class="etiquette">${icone(t.projet ? 'etoile' : 'tp')}${t.projet ? 'Projet' : 'TP'} ${t.id.split('-')[0]}</span>
       ${fait ? html`<span class="pastille pastille-ok">${icone('ok')}Terminé</span>` : ''}
     </div>
     <h3>${t.titre}</h3>

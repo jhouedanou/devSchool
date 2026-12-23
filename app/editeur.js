@@ -1,24 +1,11 @@
-// Éditeur de code : CodeMirror 5 (chargé à la demande), avec repli sur un <textarea>.
+// Éditeur de code : CodeMirror 5 (embarqué, chargé à la demande), avec repli sur un <textarea>.
 import { chargerScript } from './util.js';
 
-const CM = 'https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/';
-const MODULES = [
-  'mode/javascript/javascript', 'mode/xml/xml', 'mode/css/css', 'mode/htmlmixed/htmlmixed', 'mode/jsx/jsx',
-  'addon/edit/closebrackets', 'addon/edit/matchbrackets', 'addon/edit/closetag', 'addon/comment/comment',
-];
-
-let chargement = null;
-function chargerCodeMirror() {
-  if (!chargement) {
-    chargement = chargerScript(CM + 'codemirror.min.js')
-      .then(() => Promise.all(MODULES.map((m) => chargerScript(CM + m + '.min.js'))))
-      .catch((e) => { chargement = null; throw e; });
-  }
-  return chargement;
-}
+const chargerCodeMirror = () => chargerScript('app/vendor/codemirror.min.js');
 
 const MODES = {
   js: 'javascript',
+  html: 'htmlmixed',
   react: 'jsx',
   vue: 'htmlmixed',
   nuxt: 'htmlmixed',
@@ -47,7 +34,7 @@ export async function creerEditeur(conteneur, { valeur, type, auChangement, auLa
     smartIndent: true,
     autoCloseBrackets: true,
     matchBrackets: true,
-    autoCloseTags: type === 'vue' || type === 'nuxt' || type === 'react',
+    autoCloseTags: type === 'html' || type === 'vue' || type === 'nuxt' || type === 'react',
     readOnly: lectureSeule,
     viewportMargin: Infinity,
     extraKeys: {

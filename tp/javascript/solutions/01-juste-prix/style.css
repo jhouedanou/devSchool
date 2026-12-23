@@ -1,0 +1,7 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; background: #fff8e1; color: #2b2118; }
+main { max-width: 420px; margin: 0 auto; }
+form { display: flex; gap: 8px; }
+input { flex: 1; min-width: 0; font: inherit; padding: 10px; border: 2px solid #d8a628; border-radius: 8px; }
+button { font: inherit; font-weight: 600; padding: 10px 16px; border: 0; border-radius: 8px; background: #b34700; color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; }
+#message { min-height: 1.5em; font-weight: 600; font-size: 1.15rem; }

@@ -140,7 +140,7 @@ Un composant passe par des étapes : création, montage dans le DOM, mises à jo
 | Avant le démontage | `onBeforeUnmount` | ménage |
 | Démonté | `onUnmounted` | ménage : timers, écouteurs |
 
-```vue
+```vue demo
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
@@ -174,7 +174,7 @@ onUnmounted(() => {
 
 Parfois, tu as besoin de l'élément DOM lui-même : donner le focus, mesurer une taille, brancher une bibliothèque. Ajoute un attribut `ref="nom"` et récupère-le avec `useTemplateRef('nom')` (Vue 3.5).
 
-```vue
+```vue demo
 <script setup>
 import { useTemplateRef, onMounted } from 'vue'
 
@@ -201,7 +201,7 @@ onMounted(() => {
 
 Quand tu changes l'état, Vue ne met pas à jour le DOM tout de suite. Il regroupe les changements et les applique un peu plus tard, en une fois. `nextTick()` attend cette mise à jour.
 
-```vue
+```vue demo
 <script setup>
 import { ref, useTemplateRef, nextTick } from 'vue'
 

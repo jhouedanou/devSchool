@@ -1,7 +1,7 @@
 # TP Vue — devSchool
 
 Ce dossier est un vrai projet Vue 3 (Vite + Vitest).
-Il contient 7 travaux pratiques. Pour chaque TP, tu as :
+Il contient 7 travaux pratiques et 2 projets. Pour chaque TP, tu as :
 
 - un énoncé (`enonces/`), aussi affiché sur le site ;
 - des fichiers de départ à compléter (`exercices/`) ;
@@ -18,6 +18,8 @@ Il te faut Node.js 22.12 ou plus récent (`node --version`).
 cd tp/vue
 npm install
 ```
+
+`npm install` demande internet **une seule fois**. Ensuite, tout marche hors connexion, API comprise.
 
 Versions utilisées : Vue 3.5, Pinia 4, Vue Router 5, Vite 8, Vitest 5, Vue Test Utils 2 et happy-dom (un faux navigateur pour les tests).
 
@@ -72,6 +74,8 @@ C'est comme ça que `npm run solutions` et `npm run dev:solutions` fonctionnent 
 | `05-composable-fetch` | Composable useFetch | 2 |
 | `06-panier-pinia` | Panier avec Pinia | 3 |
 | `07-mini-blog-router` | Mini-blog avec Vue Router | 3 |
+| `08-gestion-produits` | Projet : gestion de produits avec une API | 3 |
+| `09-tableau-rapide` | Projet : un tableau de 50 000 lignes | 3 |
 
 ## Comment travailler
 

@@ -1,0 +1,45 @@
+export default [
+  {
+    type: 'unique',
+    question: 'Quelle ligne appelle `envoyer` **au moment du clic** ?',
+    choix: ["b.addEventListener('click', envoyer())", "b.addEventListener('click', envoyer)", "b.addEventListener(envoyer, 'click')"],
+    reponse: 1,
+    explication: 'Avec des parenthèses, la fonction est appelée tout de suite, pas au clic.',
+  },
+  {
+    type: 'texte',
+    question: 'Complète pour empêcher la page de se recharger.',
+    code: "form.addEventListener('submit', (event) => {\n  event.____()\n})",
+    langage: 'js',
+    acceptees: ['preventdefault'],
+    explication: '`preventDefault()` annule l\'action normale du navigateur : ici, envoyer et recharger.',
+  },
+  {
+    type: 'unique',
+    question: 'Quel événement est déclenché à chaque caractère tapé ?',
+    choix: ['change', 'input', 'submit'],
+    reponse: 1,
+    explication: '`change` attend que la valeur soit validée, par exemple en quittant le champ.',
+  },
+  {
+    type: 'unique',
+    question: 'Pourquoi écouter `submit` sur le formulaire plutôt que `click` sur le bouton ?',
+    choix: ['Pour que la touche Entrée marche aussi', "Parce que `click` n'existe pas sur un bouton", 'Pour aller plus vite'],
+    reponse: 0,
+    explication: '`submit` couvre toutes les façons d\'envoyer. Il respecte aussi `required` et `type="email"`.',
+  },
+  {
+    type: 'unique',
+    question: "Quel est l'avantage de la délégation ?",
+    choix: ['Un seul écouteur, qui marche aussi pour les éléments ajoutés plus tard', 'Elle évite d\'écrire du HTML', 'Elle bloque les clics'],
+    reponse: 0,
+    explication: "L'événement remonte jusqu'au parent. On retrouve l'élément avec `event.target.closest(…)`.",
+  },
+  {
+    type: 'unique',
+    question: 'La validation dans le navigateur suffit-elle pour la sécurité ?',
+    choix: ['Oui, si elle est bien faite', 'Non, le serveur doit aussi vérifier'],
+    reponse: 1,
+    explication: 'On peut envoyer une requête sans passer par ta page. Le serveur ne doit jamais faire confiance.',
+  },
+];

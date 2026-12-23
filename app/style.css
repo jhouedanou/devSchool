@@ -1,5 +1,8 @@
 /* devSchool — feuille de style */
 
+@font-face { font-family: "Inter"; src: url("vendor/polices/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("vendor/polices/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
 /* ---------- Jetons ---------- */
 :root {
   color-scheme: light;
@@ -36,7 +39,7 @@
   --rayon-petit: 8px;
   --police: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --police-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --entete: 60px;
+  --entete: 98px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -145,7 +148,7 @@ kbd {
   border-bottom: 1px solid var(--bordure);
 }
 .entete-interieur {
-  max-width: 1320px; margin: 0 auto; height: var(--entete);
+  max-width: 1320px; margin: 0 auto; height: 60px;
   display: flex; align-items: center; gap: 20px; padding: 0 20px;
 }
 .logo { display: flex; align-items: center; gap: 10px; color: var(--texte); text-decoration: none; font-size: 1.1rem; flex: none; }
@@ -181,6 +184,41 @@ kbd {
   :root:not([data-theme="light"]) .icone-soleil { display: none; }
   :root:not([data-theme="light"]) .icone-lune { display: block; }
 }
+
+/* ---------- Barre de progression permanente ---------- */
+.bande { border-top: 1px solid var(--bordure); height: 37px; }
+.bande-interieur { max-width: 1320px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 14px; font-size: .84rem; }
+.bande a { color: var(--texte-2); text-decoration: none; }
+.bande a:hover { color: var(--texte); text-decoration: underline; }
+.bande-titre { display: inline-flex; gap: 8px; flex: none; }
+.bande-titre strong { color: var(--texte); font-variant-numeric: tabular-nums; }
+.bande-segments { flex: 1; display: flex; gap: 3px; min-width: 60px; }
+.bande-segment { flex-basis: 0; height: 8px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.bande-segment i { display: block; height: 100%; background: var(--couleur); transition: width .5s ease; }
+.bande-compte { flex: none; color: var(--discret); font-variant-numeric: tabular-nums; }
+.bande-suite { display: inline-flex; align-items: center; gap: 6px; flex: 0 1 auto; min-width: 0; max-width: 34%; font-weight: 600; }
+.bande-suite span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Modules d'un parcours ---------- */
+.module-tete { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; align-items: end; margin: 34px 0 12px; }
+.module-tete:first-of-type { margin-top: 0; }
+.module-tete h3 { margin: 0; font-size: 1.2rem; }
+.module-numero { display: block; font-size: .8rem; font-weight: 650; color: var(--discret); margin-bottom: 2px; }
+
+/* ---------- Exemples interactifs ---------- */
+.demo { margin: 0 0 1.5em; border-radius: var(--rayon); }
+.demo .editeur { border-radius: 0; }
+.demo .demo-editeur .CodeMirror, .demo .demo-editeur .CodeMirror-scroll { min-height: 60px; max-height: 460px; }
+.demo .console { padding: 0; margin-bottom: 0; }
+.demo .console li { margin: 0; }
+.demo-editeur .editeur-secours { min-height: 140px; }
+.demo-statique { margin: 0; padding: 4px 16px 12px 44px; overflow-x: auto; color: var(--code-texte); font-size: 14px; line-height: 1.6; }
+.demo-sortie { padding: 12px 14px; border: 1px solid var(--bordure); border-top: 0; border-radius: 0 0 var(--rayon) var(--rayon); background: var(--surface); }
+.demo-etat { margin: 0; font-size: .88rem; }
+.demo-sortie .console, .demo-cadre { margin-top: 10px !important; }
+.log-explication { display: block; margin-top: 3px; font: 500 .88rem/1.45 var(--police); color: var(--texte); }
+.encadre-defi { background: color-mix(in srgb, var(--couleur) 13%, var(--surface)); border-color: var(--couleur); }
+.encadre-defi .encadre-titre { color: var(--texte); }
 
 /* ---------- Structure ---------- */
 .principal { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 28px 20px 72px; outline: none; }
@@ -252,7 +290,7 @@ kbd {
 .hero-pourcentage { font-size: 1rem; color: var(--discret); margin: 0; }
 .hero-pourcentage strong { font-size: 2.6rem; font-weight: 800; color: var(--texte); letter-spacing: -0.03em; }
 
-.grille-parcours { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.grille-parcours { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
 .carte-parcours {
   position: relative; display: flex; flex-direction: column; height: 100%;
   padding: 22px; border-radius: var(--rayon); background: var(--surface); border: 1px solid var(--bordure);
@@ -645,7 +683,7 @@ dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
   .mise-en-page-large .sommaire-mobile { display: block; }
 }
 @media (max-width: 1100px) {
-  .grille-parcours, .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .etapes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .exercice-grille { grid-template-columns: minmax(0, 1fr); }
   .exercice-consigne { position: static; max-height: none; }
 }
@@ -674,6 +712,10 @@ dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
   .precedent-suivant a { max-width: none; }
   .score { flex-direction: column; align-items: flex-start; gap: 6px; }
   .carte-examen { flex-direction: column; align-items: flex-start; }
+  .bande-interieur { padding: 0 12px; gap: 10px; }
+  .bande-titre span, .bande-compte { display: none; }
+  .bande-suite { max-width: 45%; }
+  .module-tete { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .editeur-actions .bouton span, .editeur-actions kbd { display: none; }
   .editeur-actions #bouton-lancer span { display: inline; }
   .question { padding: 16px; }

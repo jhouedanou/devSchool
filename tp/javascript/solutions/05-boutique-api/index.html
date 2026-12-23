@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique</title>
+<script src="../../../../app/runner/api-simulee.js"></script>
+<script src="../../outils/page.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Boutique</h1>
+
+  <div class="outils">
+    <input id="recherche" type="search" placeholder="Rechercher" aria-label="Rechercher">
+    <select id="tri" aria-label="Trier">
+      <option value="nom">Nom</option>
+      <option value="prix">Prix croissant</option>
+      <option value="-prix">Prix décroissant</option>
+    </select>
+  </div>
+
+  <!-- Chargement, erreur ou « Aucun produit » -->
+  <p id="etat" role="status"></p>
+  <button id="reessayer" type="button" hidden>Réessayer</button>
+
+  <!-- Un produit (créé par ton code) :
+       <li data-id="3"><span>Huile 1 L</span> <b>1500 F</b> <button data-action="supprimer">Supprimer</button></li> -->
+  <ul id="produits"></ul>
+
+  <nav>
+    <button id="precedent" type="button">Précédent</button>
+    <span id="page"></span>
+    <button id="suivant" type="button">Suivant</button>
+  </nav>
+
+  <form id="ajout">
+    <h2>Ajouter un produit</h2>
+    <label>Nom <input name="nom"></label><small data-erreur="nom"></small>
+    <label>Prix <input name="prix" type="number"></label><small data-erreur="prix"></small>
+    <button>Ajouter</button>
+  </form>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

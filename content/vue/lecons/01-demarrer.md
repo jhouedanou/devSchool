@@ -113,7 +113,7 @@ app.mount('#app')
 
 Un SFC (Single-File Component : composant en un seul fichier) regroupe trois blocs : la logique, le HTML et le CSS.
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -167,7 +167,7 @@ export default {
 
 Les doubles accolades affichent une valeur sous forme de texte. Tu peux y écrire une **expression** JavaScript, c'est-à-dire du code qui produit une valeur.
 
-```vue
+```vue demo
 <script setup>
 const produit = { nom: 'Clavier', prix: 49.9 }
 const stock = 3

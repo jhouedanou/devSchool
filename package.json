@@ -2,11 +2,15 @@
   "name": "devschool",
   "private": true,
   "version": "1.0.0",
-  "description": "Site d'apprentissage : Vue, Nuxt, React et Laravel (leçons, quiz, exercices, TP).",
+  "description": "Site d'apprentissage : JavaScript, Vue, Nuxt, React et Laravel (leçons interactives, quiz, exercices, projets).",
   "type": "module",
   "scripts": {
     "dev": "node scripts/serveur.mjs 8080",
+    "start": "node scripts/serveur.mjs 8080",
     "verifier": "node scripts/verifier-contenu.mjs",
-    "verifier:exercices": "node scripts/verifier-exercices.mjs"
+    "verifier:exercices": "node scripts/verifier-exercices.mjs",
+    "verifier:projets": "node scripts/verifier-projets.mjs",
+    "verifier:demos": "node scripts/verifier-demos.mjs",
+    "bibliotheques": "node scripts/bibliotheques.mjs"
   }
 }

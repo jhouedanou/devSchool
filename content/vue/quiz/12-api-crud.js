@@ -1,0 +1,52 @@
+export default [
+  {
+    type: 'unique',
+    question: 'Où placer les appels `fetch` dans une application qui grandit ?',
+    choix: ['Dans un service, appelé par un composable ou un store', 'Dans chaque composant qui en a besoin', 'Dans `App.vue`'],
+    reponse: 0,
+    explication: "Une seule couche connaît l'API. Les composants s'occupent de l'affichage.",
+  },
+  {
+    type: 'unique',
+    question: 'Quand la fonction donnée à `onWatcherCleanup` est-elle appelée ?',
+    choix: ['Avant le prochain déclenchement du watcher et au démontage', 'Après chaque rendu', 'Une seule fois, au montage'],
+    reponse: 0,
+    explication: "C'est l'endroit idéal pour annuler une requête ou un minuteur devenus inutiles.",
+  },
+  {
+    type: 'unique',
+    question: 'Pourquoi ce `watchEffect` ne se relance-t-il pas quand `page` change ?',
+    code: "watchEffect(async () => {\n  const config = await chargerConfig()\n  charger(`${config.url}?page=${page.value}`)\n})",
+    langage: 'js',
+    choix: ['`page` est lue après un `await`', '`watchEffect` refuse les fonctions async', 'Il faut `reactive`'],
+    reponse: 0,
+    explication: "Vue suit seulement ce qui est lu avant le premier `await`.",
+  },
+  {
+    type: 'unique',
+    question: 'Pour quelle action faut-il toujours attendre la réponse du serveur ?',
+    choix: ['Un paiement', 'Un « J\'aime »', 'Cocher une tâche'],
+    reponse: 0,
+    explication: "Annoncer un paiement réussi avant la preuve serait grave. Les autres s'annulent facilement.",
+  },
+  {
+    type: 'texte',
+    question: 'Quel statut HTTP indique des données de formulaire refusées, avec le détail par champ (Laravel, par exemple) ?',
+    acceptees: ['422'],
+    explication: '422 « Unprocessable Content ». Le corps contient les erreurs à afficher sous chaque champ.',
+  },
+  {
+    type: 'multiple',
+    question: "Que faut-il prévoir dans l'affichage d'une liste venue d'une API ?",
+    choix: ['Le chargement', "L'erreur", 'La liste vide', 'La couleur du navigateur'],
+    reponses: [0, 1, 2],
+    explication: 'Avec le résultat, cela fait quatre états.',
+  },
+  {
+    type: 'unique',
+    question: "Pourquoi désactiver le bouton pendant l'envoi ?",
+    choix: ['Pour éviter deux créations avec un double clic', 'Pour accélérer la requête', 'Vue l\'exige'],
+    reponse: 0,
+    explication: "Sans cela, un utilisateur pressé peut envoyer deux fois la même commande.",
+  },
+];

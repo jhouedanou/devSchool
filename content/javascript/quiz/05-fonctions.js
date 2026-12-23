@@ -1,0 +1,58 @@
+export default [
+  {
+    type: 'unique',
+    question: 'Que vaut `resultat` ?',
+    code: 'function double(n) {\n  n * 2\n}\nconst resultat = double(4)',
+    langage: 'js',
+    choix: ['8', 'undefined', '4', 'Une erreur'],
+    reponse: 1,
+    explication: 'Il manque `return`. Une fonction sans `return` donne `undefined`.',
+  },
+  {
+    type: 'unique',
+    question: 'Quelle fonction fléchée retourne `n + 1` ?',
+    choix: ['(n) => { n + 1 }', '(n) => n + 1', 'n -> n + 1'],
+    reponse: 1,
+    explication: 'Sans accolades, la valeur est retournée automatiquement. Avec des accolades, il faut écrire `return`.',
+  },
+  {
+    type: 'texte',
+    question: 'Complète pour que `taux` vaille 18 si on ne le donne pas.',
+    code: 'function tva(prix, taux ____) { … }',
+    langage: 'js',
+    acceptees: ['= 18', '=18'],
+    explication: 'Une valeur par défaut s\'écrit dans la liste des paramètres.',
+  },
+  {
+    type: 'unique',
+    question: 'Quelle est la différence entre `return` et `console.log` ?',
+    choix: [
+      '`return` donne la valeur au programme, `console.log` la montre au développeur',
+      'Aucune, ce sont deux façons d\'afficher',
+      '`console.log` arrête la fonction',
+    ],
+    reponse: 0,
+    explication: 'Seul `return` permet de réutiliser le résultat. Il arrête aussi la fonction.',
+  },
+  {
+    type: 'unique',
+    question: 'Comment donner la fonction `saluer` à `repeter` sans l\'appeler tout de suite ?',
+    choix: ['repeter(3, saluer())', 'repeter(3, saluer)', "repeter(3, 'saluer')"],
+    reponse: 1,
+    explication: 'Sans parenthèses, tu donnes la fonction. Avec, tu donnes son résultat.',
+  },
+  {
+    type: 'unique',
+    question: 'Quelle écriture retourne bien un objet ?',
+    choix: ['(nom) => { nom }', '(nom) => ({ nom })', '(nom) => return { nom }'],
+    reponse: 1,
+    explication: 'Les parenthèses disent à JavaScript : « ce sont les accolades d\'un objet ».',
+  },
+  {
+    type: 'unique',
+    question: 'Que rassemble `...valeurs` dans `function f(...valeurs) {}` ?',
+    choix: ['Tous les arguments, dans un tableau', 'Seulement le premier argument', 'Les variables globales'],
+    reponse: 0,
+    explication: 'C\'est un « paramètre du reste » : il reçoit tous les arguments restants dans un tableau.',
+  },
+];

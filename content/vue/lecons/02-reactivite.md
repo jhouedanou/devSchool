@@ -14,7 +14,7 @@ Un état **réactif** est une valeur que Vue surveille. Quand elle change, Vue m
 
 Une variable JavaScript normale n'est pas surveillée :
 
-```vue
+```vue demo
 <script setup>
 let compte = 0 // ❌ pas réactif : l'écran reste à 0
 </script>
@@ -31,7 +31,7 @@ let compte = 0 // ❌ pas réactif : l'écran reste à 0
 
 `ref()` crée une valeur réactive. Elle accepte n'importe quel type : nombre, chaîne, booléen, tableau, objet.
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -78,7 +78,7 @@ user.value = { nom: 'Grace', ville: 'Nice' } // réactif aussi
 
 Dans le template, Vue enlève le `.value` pour toi. On dit qu'il « déballe » la ref (unwrap). Cela marche pour les refs déclarées **au premier niveau** de `<script setup>`.
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -148,7 +148,7 @@ compte.value++ // etat.compte vaut 1
 
 `computed()` crée une valeur **dérivée** : elle se calcule à partir d'autres valeurs réactives. Elle se met à jour toute seule.
 
-```vue
+```vue demo
 <script setup>
 import { ref, computed } from 'vue'
 

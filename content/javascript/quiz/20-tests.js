@@ -1,0 +1,47 @@
+export default [
+  {
+    type: 'unique',
+    question: "Quels sont les trois temps d'un test ?",
+    choix: ['Préparer, agir, vérifier', 'Écrire, compiler, publier', 'Ouvrir, cliquer, fermer'],
+    reponse: 0,
+    explication: 'Des données de départ, un appel, une vérification.',
+  },
+  {
+    type: 'unique',
+    question: 'Pourquoi ce test échoue-t-il ?',
+    code: 'expect({ a: 1 }).toBe({ a: 1 })',
+    langage: 'js',
+    choix: ['`toBe` compare les références : il faut `toEqual`', "L'objet est mal écrit", 'Il manque `await`'],
+    reponse: 0,
+    explication: 'Deux objets différents avec le même contenu : `toEqual` compare le contenu.',
+  },
+  {
+    type: 'texte',
+    question: 'Complète la commande qui lance les tests avec Node.js, sans installation.',
+    code: 'node ____',
+    langage: 'bash',
+    acceptees: ['--test'],
+    explication: "Node.js a un outil de test intégré. `node --test` trouve les fichiers `*.test.js`.",
+  },
+  {
+    type: 'unique',
+    question: 'Tu trouves un bug. Que fais-tu en premier ?',
+    choix: ['Écrire un test qui montre le bug', 'Corriger, puis passer à autre chose', 'Supprimer les tests qui gênent'],
+    reponse: 0,
+    explication: 'Le test échoue, tu corriges, il passe. Le bug ne pourra pas revenir sans être vu.',
+  },
+  {
+    type: 'multiple',
+    question: 'Quels cas méritent un test ?',
+    choix: ['Un panier vide', "La couleur d'un bouton", 'Un prix négatif', 'Une réponse 500 de l\'API'],
+    reponses: [0, 2, 3],
+    explication: 'Les limites et les erreurs sont les endroits où les bugs se cachent.',
+  },
+  {
+    type: 'unique',
+    question: "Pourquoi remplacer `fetch` par une fausse fonction dans un test ?",
+    choix: ['Pour ne pas dépendre du réseau et choisir la réponse', 'Parce que `fetch` est interdit dans les tests', 'Pour rendre le test plus long'],
+    reponse: 0,
+    explication: 'Le test devient rapide, fiable, et tu peux simuler une panne.',
+  },
+];

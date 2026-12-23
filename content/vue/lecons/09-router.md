@@ -269,6 +269,54 @@ Pour rediriger vers cette page depuis un composant (article inexistant, par exem
 > [!NOTE]
 > Changements depuis Vue Router 3 (Vue 2) : `new VueRouter({ mode: 'history' })` devient `createRouter({ history: createWebHistory() })`. La route `*` devient `/:pathMatch(.*)*`. `this.$router` devient `useRouter()`.
 
+## Essaie : un petit site avec trois pages
+
+Ici, l'historique est en mémoire (`createMemoryHistory`), car l'exemple tourne dans un cadre isolé. Dans ton projet, utilise `createWebHistory()`.
+
+```vue demo
+<script>
+import { createMemoryHistory, createRouter, useRoute } from 'vue-router'
+
+const articles = [{ id: 1, titre: 'Débuter' }, { id: 2, titre: 'Les composants' }]
+
+const Accueil = {
+  setup: () => ({ articles }),
+  template: `<h3>Accueil</h3>
+    <ul><li v-for="a in articles" :key="a.id">
+      <RouterLink :to="{ name: 'article', params: { id: a.id } }">{{ a.titre }}</RouterLink>
+    </li></ul>`,
+}
+const Article = {
+  setup: () => ({ route: useRoute(), articles }),
+  template: `<h3>Article n° {{ route.params.id }}</h3>
+    <p>{{ articles.find((a) => a.id === Number(route.params.id))?.titre ?? 'Introuvable' }}</p>`,
+}
+const Page404 = { template: '<h3>Page introuvable</h3>' }
+
+export const router = createRouter({
+  history: createMemoryHistory(),
+  routes: [
+    { path: '/', name: 'accueil', component: Accueil },
+    { path: '/articles/:id', name: 'article', component: Article },
+    { path: '/:pathMatch(.*)*', name: 'introuvable', component: Page404 },
+  ],
+})
+</script>
+
+<template>
+  <nav>
+    <RouterLink to="/">Accueil</RouterLink> ·
+    <RouterLink to="/articles/99">Article 99</RouterLink> ·
+    <RouterLink to="/nimporte/quoi">Lien cassé</RouterLink>
+  </nav>
+  <p>Adresse : <code>{{ $route.fullPath }}</code></p>
+  <RouterView />
+</template>
+```
+
+> [!DEFI]
+> Ajoute une page `/contact`. Puis ajoute une garde `router.beforeEach` qui affiche chaque adresse dans la console.
+
 ## Pièges fréquents
 
 - **Oublier `<RouterView />`** : l'URL change mais rien ne s'affiche.
@@ -291,4 +339,4 @@ Pour rediriger vers cette page depuis un composant (article inexistant, par exem
 
 ## Pour pratiquer
 
-Le runner du navigateur n'inclut pas Vue Router : cette leçon n'a pas d'exercice en ligne. Passe directement au TP [Mini-blog avec Vue Router](#/vue/tp/07-mini-blog-router) : liste d'articles, page de détail, garde et page 404.
+Fais l'exercice [Un site avec un accès protégé](#/vue/exercice/09-routes), puis le TP [Mini-blog avec Vue Router](#/vue/tp/07-mini-blog-router) : liste d'articles, page de détail, garde et page 404.

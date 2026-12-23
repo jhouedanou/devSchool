@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liste de courses</title>
+<script src="../../outils/page.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Mes courses</h1>
+  <form>
+    <input name="nom" placeholder="Que faut-il acheter ?" aria-label="Article" autocomplete="off">
+    <button>Ajouter</button>
+  </form>
+  <p id="erreur" role="alert"></p>
+
+  <div id="filtres" role="group" aria-label="Filtrer">
+    <button data-filtre="tout">Tout</button>
+    <button data-filtre="a-acheter">À acheter</button>
+    <button data-filtre="achete">Acheté</button>
+  </div>
+
+  <!-- Un article ressemble à ceci (c'est ton code qui le crée) :
+       <li data-id="12" class="achete">
+         <label><input type="checkbox" checked> Riz</label>
+         <button data-action="supprimer">✕</button>
+       </li> -->
+  <ul id="liste"></ul>
+
+  <p id="resume"></p>
+  <button id="vider" type="button">Enlever les articles achetés</button>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

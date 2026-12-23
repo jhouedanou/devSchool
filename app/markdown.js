@@ -39,7 +39,12 @@ function configurer() {
     gfm: true,
     renderer: {
       code({ text, lang }) {
-        return blocCode(text, (lang || '').trim().split(/\s+/)[0].toLowerCase());
+        const [langage = '', option] = (lang || '').trim().toLowerCase().split(/\s+/);
+        // ```js demo : exemple interactif, activé ensuite par activerDemos() (app/demo.js).
+        if (option === 'demo' && ['js', 'html', 'vue'].includes(langage)) {
+          return `<div class="demo" data-type="${langage}"><pre><code>${echapper(text)}</code></pre></div>`;
+        }
+        return blocCode(text, langage);
       },
       // Le HTML brut est affiché tel quel (évite qu'un « <template> » écrit hors code disparaisse).
       html({ text }) {
@@ -60,6 +65,7 @@ const TYPES_ENCADRE = {
   WARNING: ['attention', 'Attention'],
   CAUTION: ['attention', 'Attention'],
   IMPORTANT: ['important', 'Important'],
+  DEFI: ['defi', 'À toi de jouer'],
 };
 
 /** Transforme le Markdown en HTML puis enrichit le DOM. */
@@ -86,7 +92,7 @@ export function ameliorer(conteneur, base = '') {
   conteneur.querySelectorAll('blockquote').forEach((bq) => {
     const p = bq.querySelector('p');
     if (!p) return;
-    const m = p.innerHTML.match(/^\s*\[!(TIP|NOTE|WARNING|CAUTION|IMPORTANT)\]\s*(<br>)?\s*/i);
+    const m = p.innerHTML.match(/^\s*\[!(TIP|NOTE|WARNING|CAUTION|IMPORTANT|DEFI)\]\s*(<br>)?\s*/i);
     if (!m) return;
     const [classe, titre] = TYPES_ENCADRE[m[1].toUpperCase()];
     p.innerHTML = p.innerHTML.slice(m[0].length);

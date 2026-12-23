@@ -1,10 +1,15 @@
+const BASES = 'Les bases';
+const COMPOSANTS = 'Les composants';
+const APPLICATION = "Construire une application";
+const AVANCE = 'API, optimisation et production';
+
 export default {
   id: 'vue',
   titre: 'Vue.js',
   version: 'Vue 3.5',
   couleur: '#42b883',
   description:
-    'Réapprends Vue 3.5 à la façon moderne : Composition API, <script setup>, composables, Vue Router, Pinia et tests.',
+    'Réapprends Vue 3.5 à la façon moderne : Composition API, <script setup>, composables, Vue Router, Pinia, tests, API, optimisation et mise en ligne.',
   objectifs: [
     'Créer un projet Vue avec Vite et écrire des composants en <script setup>.',
     "Gérer l'état avec ref, reactive, computed et watch.",
@@ -12,10 +17,13 @@ export default {
     'Extraire de la logique réutilisable dans des composables.',
     'Construire une application multipage avec Vue Router et un état partagé avec Pinia.',
     'Tester tes composants avec Vitest et les typer avec TypeScript.',
+    'Connecter une application à une API, avec recherche, erreurs et mises à jour optimistes.',
+    'Mesurer, optimiser, sécuriser et mettre en ligne ton application.',
   ],
   lecons: [
     {
       id: '01-demarrer',
+      module: BASES,
       titre: 'Démarrer avec Vue 3',
       duree: 20,
       resume: 'Créer un projet avec Vite, lire un fichier .vue et afficher des données avec {{ }}.',
@@ -23,6 +31,7 @@ export default {
     },
     {
       id: '02-reactivite',
+      module: BASES,
       titre: 'La réactivité : ref, reactive, computed',
       duree: 30,
       resume: "Déclarer un état qui met l'écran à jour tout seul, et calculer des valeurs dérivées.",
@@ -31,6 +40,7 @@ export default {
     },
     {
       id: '03-directives',
+      module: BASES,
       titre: 'Les directives du template',
       duree: 35,
       resume: 'Lier des attributs, écouter des événements, afficher sous condition et répéter des éléments.',
@@ -39,6 +49,7 @@ export default {
     },
     {
       id: '04-formulaires',
+      module: BASES,
       titre: 'Formulaires et v-model',
       duree: 30,
       resume: "Relier les champs d'un formulaire à l'état, puis valider avant l'envoi.",
@@ -47,6 +58,7 @@ export default {
     },
     {
       id: '05-composants',
+      module: COMPOSANTS,
       titre: 'Composants : props et événements',
       duree: 35,
       resume: 'Passer des données au composant enfant, recevoir ses événements et créer un v-model avec defineModel.',
@@ -55,6 +67,7 @@ export default {
     },
     {
       id: '06-slots-provide',
+      module: COMPOSANTS,
       titre: 'Slots et provide/inject',
       duree: 30,
       resume: 'Passer du contenu HTML à un composant et partager une valeur avec tous ses descendants.',
@@ -62,6 +75,7 @@ export default {
     },
     {
       id: '07-watch-cycle-de-vie',
+      module: COMPOSANTS,
       titre: 'Watchers et cycle de vie',
       duree: 30,
       resume: 'Lancer des effets quand une valeur change, agir au montage et au démontage, accéder au DOM.',
@@ -69,6 +83,7 @@ export default {
     },
     {
       id: '08-composables',
+      module: COMPOSANTS,
       titre: 'Les composables',
       duree: 30,
       resume: 'Extraire de la logique avec état dans des fonctions useXxx réutilisables.',
@@ -77,26 +92,63 @@ export default {
     },
     {
       id: '09-router',
+      module: APPLICATION,
       titre: 'Vue Router',
       duree: 40,
       resume: 'Créer une application à plusieurs pages : routes, liens, paramètres, gardes et page 404.',
-      exercices: [],
+      exercices: ['09-routes'],
       tps: ['07-mini-blog-router'],
     },
     {
       id: '10-pinia',
+      module: APPLICATION,
       titre: 'Pinia',
       duree: 30,
       resume: 'Partager un état entre composants avec un store Pinia : state, getters et actions.',
-      exercices: [],
+      exercices: ['10-favoris'],
       tps: ['06-panier-pinia'],
     },
     {
       id: '11-tests-typescript',
+      module: APPLICATION,
       titre: 'Tester et typer',
       duree: 40,
       resume: 'Écrire des tests de composants avec Vitest et Vue Test Utils, puis typer un composant avec TypeScript.',
       exercices: [],
+    },
+    {
+      id: '12-api-crud',
+      module: AVANCE,
+      titre: 'Une application connectée à une API',
+      duree: 50,
+      resume: 'Lire, chercher, créer, modifier et supprimer, avec chargement, erreurs et annulation.',
+      exercices: ['12-recherche-annulable', '12-crud-taches'],
+      tps: ['08-gestion-produits'],
+    },
+    {
+      id: '13-outils-avances',
+      module: AVANCE,
+      titre: 'Teleport, transitions, directives et erreurs',
+      duree: 40,
+      resume: 'Fenêtres modales, animations, directives sur mesure, plugins et zones protégées des erreurs.',
+      exercices: ['13-modale', '13-zone-protegee'],
+    },
+    {
+      id: '14-optimisations',
+      module: AVANCE,
+      titre: 'Optimiser une application Vue',
+      duree: 50,
+      resume: 'Mesurer, éviter les rendus inutiles, alléger la réactivité, charger à la demande et virtualiser.',
+      exercices: ['14-rendus-inutiles', '14-liste-virtuelle'],
+      tps: ['09-tableau-rapide'],
+    },
+    {
+      id: '15-production',
+      module: AVANCE,
+      titre: 'Connexion, sécurité et mise en ligne',
+      duree: 45,
+      resume: "Protéger des pages, gérer un jeton, éviter les failles courantes et publier l'application.",
+      exercices: ['15-connexion'],
     },
   ],
   tps: [
@@ -148,6 +200,22 @@ export default {
       duree: 60,
       niveau: 3,
       resume: "Un blog à plusieurs pages : liste d'articles, page de détail avec paramètre et page 404.",
+    },
+    {
+      id: '08-gestion-produits',
+      projet: true,
+      titre: 'Gestion de produits avec une API',
+      duree: 150,
+      niveau: 3,
+      resume: 'Une vraie page de gestion : service API, store Pinia, recherche, pages, ajout validé et suppression optimiste.',
+    },
+    {
+      id: '09-tableau-rapide',
+      projet: true,
+      titre: 'Un tableau de 50 000 lignes',
+      duree: 120,
+      niveau: 3,
+      resume: 'Tri, recherche et liste virtuelle avec shallowRef, computed et un composable réutilisable.',
     },
   ],
 };

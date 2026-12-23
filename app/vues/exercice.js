@@ -21,11 +21,11 @@ export async function vueExercice(main, p, id) {
   const ex = await chargerExercice(p.id, id);
   const type = TYPES[ex.type] || TYPES.js;
   const suivant = liste[position + 1];
-  const avecApercu = ex.type !== 'js';
+  const avecApercu = ex.type !== 'js' || !!ex.page;
   document.title = `${ex.titre} — Exercice ${p.titre} — devSchool`;
 
   const codeSauve = prog.lireCode(p.id, id);
-  const tests = ex.tests.map((t) => ({ nom: t.nom, aide: t.aide || '', src: t.run.toString() }));
+  const tests = ex.tests.map((t) => ({ nom: t.nom, aide: t.aide || '', src: t.run.toString(), page: ex.page || '' }));
   const indices = ex.indices || [];
 
   main.innerHTML = html`
@@ -144,7 +144,7 @@ export async function vueExercice(main, p, id) {
   if (avecApercu) {
     const etatApercu = $('#etat-apercu', main);
     apercu = new Apercu($('#cadre-apercu', main), ex.type, {
-      onLog: (m) => ajouterLog(m.niveau, m.texte, 'aperçu'),
+      onLog: (m) => ajouterLog(m.niveau, m.texte + (m.explication ? `\n→ ${m.explication}` : ''), 'aperçu'),
       onEtat: (etat, message) => {
         if (etat === 'chargement') etatApercu.textContent = 'Chargement…';
         else if (etat === 'erreur') etatApercu.textContent = 'Erreur : ' + String(message).split('\n')[0];
@@ -156,7 +156,7 @@ export async function vueExercice(main, p, id) {
   const rafraichirApercu = () => {
     if (!apercu) return;
     viderConsole();
-    apercu.afficher(editeur.getValue(), ex.apercuFetch);
+    apercu.afficher(editeur.getValue(), ex.apercuFetch, ex.page);
   };
   const apercuDiffere = debounce(rafraichirApercu, 1200);
 

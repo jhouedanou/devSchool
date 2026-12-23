@@ -1,0 +1,45 @@
+export default [
+  {
+    type: 'unique',
+    question: 'À quoi sert `Teleport` ?',
+    choix: ["À rendre du HTML ailleurs dans la page, sans changer la logique", 'À changer de route', 'À partager un état entre composants'],
+    reponse: 0,
+    explication: 'Idéal pour une modale : elle échappe aux `overflow` et `z-index` de ses parents.',
+  },
+  {
+    type: 'unique',
+    question: 'Avec `<Transition name="fondu">`, quelle classe décrit le point de départ de l\'entrée ?',
+    choix: ['fondu-enter-active', 'fondu-enter-from', 'fondu-leave-to'],
+    reponse: 1,
+    explication: '`-from` = départ, `-active` = pendant, `-to` = arrivée.',
+  },
+  {
+    type: 'texte',
+    question: "Quel composant garde l'état d'un composant dynamique quand on en change ?",
+    code: '<____>\n  <component :is="actuel" />\n</____>',
+    langage: 'vue',
+    acceptees: ['keepalive', 'keep-alive'],
+    explication: '`KeepAlive` met le composant en pause au lieu de le détruire.',
+  },
+  {
+    type: 'unique',
+    question: 'Dans `<script setup>`, comment déclarer la directive `v-focus` ?',
+    choix: ['const vFocus = { mounted: (el) => el.focus() }', "defineDirective('focus')", 'const focus = ref()'],
+    reponse: 0,
+    explication: 'Toute variable en camelCase qui commence par `v` devient une directive locale.',
+  },
+  {
+    type: 'unique',
+    question: 'Que fait `return false` dans `onErrorCaptured` ?',
+    choix: ["Il empêche l'erreur de remonter plus haut", 'Il recharge le composant', "Il cache l'erreur dans la console du navigateur"],
+    reponse: 0,
+    explication: "Sans `return false`, l'erreur continue jusqu'à `app.config.errorHandler`.",
+  },
+  {
+    type: 'multiple',
+    question: 'Quelles erreurs `onErrorCaptured` peut-elle voir ?',
+    choix: ["Une erreur pendant le rendu d'un enfant", "Une erreur dans le `@click` d'un enfant", 'Une erreur dans un `setTimeout`'],
+    reponses: [0, 1],
+    explication: "Le `setTimeout` s'exécute en dehors de Vue. Il faut un `try / catch` à l'intérieur.",
+  },
+];

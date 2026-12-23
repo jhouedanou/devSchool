@@ -1,19 +1,29 @@
 # devSchool
 
-Un site pour **réapprendre Vue, Nuxt, React et Laravel**, dans cet ordre.
+Un site pour apprendre **JavaScript et Vue de zéro à avancé**, puis Nuxt, React et Laravel. Il marche **sans internet**.
 
 Chaque parcours contient :
 
-- des **leçons** courtes, en français simple ;
+- des **leçons** en français facile ; en JavaScript et en Vue, avec des **exemples interactifs** : tu changes le code, tu vois le résultat ;
 - un **quiz** par leçon (il faut 70 % pour le valider) et un **examen final** ;
 - des **exercices de code dans le navigateur**, corrigés par des tests automatiques ;
-- des **travaux pratiques (TP)** dans de vrais projets, sur ta machine, avec de vrais tests (Vitest, PHPUnit).
+- des **projets** et des **travaux pratiques (TP)** sur ta machine, dans ton éditeur, guidés par des tests.
+
+Une **barre de progression** reste en haut de toutes les pages : un segment par module, et la prochaine étape en un clic.
+
+| Parcours | Contenu |
+|----------|---------|
+| JavaScript | 20 leçons, 24 exercices, 6 projets : des variables aux API et à l'optimisation |
+| Vue | 15 leçons, 22 exercices, 7 TP, 2 projets : de la réactivité à la mise en ligne |
+| Nuxt | 10 leçons, 8 exercices, 6 TP |
+| React | 11 leçons, 13 exercices, 8 TP |
+| Laravel | 10 leçons, 6 TP |
 
 Ta progression est enregistrée dans ton navigateur (`localStorage`). Tu peux l'exporter et l'importer depuis la page « Ma progression ».
 
 ## Lancer le site
 
-Il faut Node.js (18 ou plus suffit pour le site). Il n'y a rien à installer pour le site.
+Il faut Node.js (18 ou plus suffit pour le site). Pas de `npm install` : les bibliothèques sont dans le dépôt.
 
 ```bash
 git clone https://github.com/jhouedanou/devSchool.git
@@ -26,11 +36,23 @@ Ouvre ensuite <http://localhost:8080>.
 > Le site est statique : n'importe quel serveur de fichiers marche (`python3 -m http.server 8080` par exemple).
 > Il ne marche pas en ouvrant `index.html` directement (`file://`), car il charge des modules JavaScript.
 
-Les exercices du navigateur ont besoin d'internet : Vue, React et Babel sont chargés depuis un CDN (unpkg).
+### Sans internet
+
+Après le `git clone`, tout ceci marche hors connexion :
+
+- le site, les leçons, les exemples, les quiz et les exercices (Vue, React, Babel et l'éditeur sont dans `app/vendor/`) ;
+- les six projets JavaScript, avec leurs tests ;
+- une **API d'entraînement** : <http://localhost:8080/api/produits> répond à de vraies requêtes HTTP (lecture, création, modification, suppression). Les adresses sont listées en haut de `app/runner/api-simulee.js`.
+
+Seuls les TP Vue, Nuxt, React et Laravel demandent une installation (`npm install` ou `composer install`), **une seule fois**. Fais-la quand tu as du réseau.
+
+## Faire les projets JavaScript
+
+Rien à installer. Lance le site, ouvre un projet, puis clique sur **Ouvrir l'atelier**. Tu codes dans `tp/javascript/exercices/`, et l'atelier montre ton projet et ses tests. Quand tout est vert, ta progression avance toute seule. Le détail est dans [`tp/javascript/README.md`](tp/javascript/README.md).
 
 ## Faire les TP
 
-Chaque parcours a son projet dans `tp/` :
+Les autres parcours ont leur projet dans `tp/` :
 
 | Parcours | Dossier | Outils | Prérequis |
 |----------|---------|--------|-----------|
@@ -55,7 +77,9 @@ Le `README.md` de chaque dossier `tp/<parcours>/` donne les commandes exactes.
 ```text
 index.html             le site (une seule page)
 app/                   le moteur du site (JavaScript sans build)
-  runner/              exécution des exercices dans une iframe isolée
+  demo.js              exemples interactifs des leçons
+  runner/              exécution des exercices et des exemples, API simulée
+  vendor/              bibliothèques embarquées (Vue, React, Babel, éditeur…)
 content/
   catalogue.js         ordre des parcours
   <parcours>/          leçons (.md), quiz (.js), exercices (.js)
@@ -69,7 +93,11 @@ docs/FORMAT-CONTENU.md format des leçons, quiz, exercices et TP
 ```bash
 npm run verifier                # structure des leçons, quiz et exercices
 npm run verifier:exercices      # exécute chaque exercice dans Chromium (Playwright)
+npm run verifier:demos          # exécute chaque exemple interactif
+npm run verifier:projets        # teste les projets JavaScript, départ et solution
 ```
+
+Pour changer la version d'une bibliothèque embarquée : `scripts/bibliotheques.mjs`, puis `npm run bibliotheques`.
 
 `verifier:exercices` vérifie que chaque solution passe tous ses tests et que chaque code de départ en rate au moins un.
 

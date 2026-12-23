@@ -16,12 +16,15 @@
   var KIND = params.get('kind') || 'js';
   var MODE = params.get('mode') || 'apercu';
 
-  var CDN = {
-    vue: 'https://unpkg.com/vue@3.5.22/dist/vue.global.js',
-    sfc: 'https://unpkg.com/@vue/compiler-sfc@3.5.22/dist/compiler-sfc.esm-browser.js',
-    react: 'https://unpkg.com/react@18.3.1/umd/react.development.js',
-    reactDom: 'https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js',
-    babel: 'https://unpkg.com/@babel/standalone@7.28.4/babel.min.js'
+  // Bibliothèques embarquées dans le dépôt : tout marche sans internet.
+  var LIB = {
+    vue: '../vendor/vue.global.js',
+    sfc: '../vendor/compiler-sfc.js',
+    router: '../vendor/vue-router.global.js',
+    pinia: '../vendor/pinia.iife.js',
+    react: '../vendor/react.development.js',
+    reactDom: '../vendor/react-dom.development.js',
+    babel: '../vendor/babel.min.js'
   };
 
   var TIMEOUT_TEST = 4000;
@@ -39,7 +42,7 @@
       var s = document.createElement('script');
       s.src = src;
       s.onload = resolve;
-      s.onerror = function () { reject(new Error('Impossible de charger ' + src + ' (connexion internet ?)')); };
+      s.onerror = function () { reject(new Error('Impossible de charger ' + src + ' (le dossier app/vendor/ est-il complet ?)')); };
       document.head.appendChild(s);
     });
   }
@@ -52,6 +55,7 @@
     if (typeof v === 'function') return 'ƒ ' + (v.name || 'anonyme') + '()';
     if (typeof v === 'symbol') return v.toString();
     if (v instanceof Error) return v.name + ': ' + v.message;
+    if (v instanceof Map || v instanceof Set || v instanceof Date || v instanceof RegExp) return window.formaterValeur(v);
     if (typeof Element !== 'undefined' && v instanceof Element) {
       return '<' + v.tagName.toLowerCase() + '>';
     }
@@ -91,7 +95,7 @@
     for (var i = 0; i < IGNORES.length; i++) if (IGNORES[i].test(texte)) return;
     var entree = { niveau: niveau, texte: texte };
     journal.push(entree);
-    if (MODE === 'apercu') envoyer({ type: 'log', niveau: niveau, texte: texte });
+    if (MODE === 'apercu') envoyer({ type: 'log', niveau: niveau, texte: texte, explication: niveau === 'error' ? window.expliquerErreur(texte) : '' });
   }
 
   ['log', 'info', 'warn', 'error'].forEach(function (niveau) {
@@ -145,20 +149,19 @@
 
   function chargerBibliotheques() {
     if (KIND === 'vue' || KIND === 'nuxt') {
-      return Promise.all([chargerScript(CDN.vue), chargerScript(CDN.babel)])
-        .then(function () { return import(CDN.sfc); })
-        .then(function (sfc) {
-          window.VueSFC = sfc;
-          if (KIND === 'nuxt') installerNuxt();
+      return Promise.all([chargerScript(LIB.vue), chargerScript(LIB.babel), chargerScript(LIB.sfc)])
+        .then(function () {
+          if (KIND === 'nuxt') return installerNuxt();
+          return Promise.all([chargerScript(LIB.router), chargerScript(LIB.pinia)]);
         });
     }
     if (KIND === 'react') {
-      return chargerScript(CDN.react)
-        .then(function () { return chargerScript(CDN.reactDom); })
-        .then(function () { return chargerScript(CDN.babel); })
+      return chargerScript(LIB.react)
+        .then(function () { return chargerScript(LIB.reactDom); })
+        .then(function () { return chargerScript(LIB.babel); })
         .then(function () { window.IS_REACT_ACT_ENVIRONMENT = true; });
     }
-    return chargerScript(CDN.babel);
+    return chargerScript(LIB.babel);
   }
 
   var pret = chargerBibliotheques();
@@ -416,12 +419,35 @@
     return m.replace(/^\/?[\w.]+: /, '');
   }
 
+  // Garde-fou : une boucle qui bloque la page plus de 1,5 s est arrêtée avec un message clair.
+  var gardeDebut = 0;
+  var gardeTours = 0;
+  window.__gardeBoucle = function () {
+    if (++gardeTours % 512) return;
+    var maintenant = performance.now();
+    if (!gardeDebut) {
+      gardeDebut = maintenant;
+      setTimeout(function () { gardeDebut = 0; }, 0);
+    } else if (maintenant - gardeDebut > 1500) {
+      gardeDebut = 0;
+      throw new Error('Boucle infinie arrêtée : la condition de ta boucle ne devient jamais fausse.');
+    }
+  };
+  function pluginGardeBoucle(babel) {
+    var t = babel.types;
+    function garder(chemin) {
+      chemin.ensureBlock();
+      chemin.get('body').unshiftContainer('body', t.expressionStatement(t.callExpression(t.identifier('__gardeBoucle'), [])));
+    }
+    return { visitor: { WhileStatement: garder, DoWhileStatement: garder, ForStatement: garder } };
+  }
+
   function transformer(code, nomFichier, presets) {
     try {
       return window.Babel.transform(code, {
         filename: nomFichier,
         presets: presets || [],
-        plugins: ['transform-modules-commonjs'],
+        plugins: ['transform-modules-commonjs', pluginGardeBoucle],
         sourceType: 'module',
         retainLines: true
       }).code;
@@ -497,6 +523,8 @@
 
   function requireSimule(nom) {
     if (nom === 'vue') return window.Vue;
+    if (nom === 'vue-router' && window.VueRouter) return window.VueRouter;
+    if (nom === 'pinia' && window.Pinia) return window.Pinia;
     if (nom === 'react') return window.React;
     if (nom === 'react-dom' || nom === 'react-dom/client') return window.ReactDOM;
     if ((nom === '#app' || nom === '#imports' || nom === 'nuxt/app') && window.__nuxtShims) return Object.assign({}, window.Vue, window.__nuxtShims);
@@ -710,6 +738,10 @@
       journaliser('error', ['[Vue] ' + (err && err.message ? err.message : err) + (info ? ' (' + info + ')' : '')]);
     };
     if (KIND === 'nuxt') composantsNuxt(app);
+    // Pinia est toujours prête. Pour Vue Router, l'exercice exporte son routeur :
+    // <script> export const router = createRouter({ history: createMemoryHistory(), routes }) </script>
+    if (window.Pinia) app.use(window.Pinia.createPinia());
+    if (options.router) app.use(options.router);
     (options.plugins || []).forEach(function (p) { app.use(p); });
     if (options.provide) Object.keys(options.provide).forEach(function (k) { app.provide(k, options.provide[k]); });
     try {
@@ -987,7 +1019,16 @@
             mount: function (props, options) {
               var C = exportsModule && exportsModule.default;
               if (options && options.composant) C = options.composant;
-              return KIND === 'react' ? monterReact(C, props, options, false) : monterVue(C, props, options, false);
+              if (KIND === 'react') return monterReact(C, props, options, false);
+              return monterVue(C, props, Object.assign({ router: exportsModule && exportsModule.router }, options), false);
+            },
+            // Installe l'API simulée (/api/produits…). Retourne la liste des appels.
+            api: function (options) { return window.installerApiSimulee(window, Object.assign({ latence: 10 }, options)); },
+            // Crée un bloc HTML dans la page de test (exercices sur le DOM). Il est supprimé après le test.
+            page: function (html) {
+              var c = nouveauConteneur(false);
+              c.innerHTML = html === undefined ? (test.page || '') : html;
+              return new Noeud(c, 'page');
             },
             render: function (props, options) { return t.mount(props, options); }
           };
@@ -1000,7 +1041,9 @@
         return Promise.race([execution, delai]).then(function () {
           return { ok: true };
         }, function (e) {
-          return { ok: false, message: e && e.message ? e.message : String(e) };
+          var texte = e && e.message ? e.message : String(e);
+          var explication = window.expliquerErreur(texte);
+          return { ok: false, message: texte + (explication ? '\n→ ' + explication : '') };
         }).then(function (r) {
           return demonterTout().then(function () {
             resultats.push({
@@ -1020,9 +1063,21 @@
     });
   }
 
-  function apercu(compile, mocks) {
-    // Données simulées pour l'aperçu (champ « apercuFetch » de l'exercice).
+  function apercu(compile, mocks, page) {
+    // Données de l'aperçu : champ « apercuFetch » de l'exercice, sinon l'API simulée.
     if (mocks && typeof mocks === 'object') mockFetch(mocks);
+    else window.installerApiSimulee(window, { latence: 300 });
+    if (KIND === 'js' && page) {
+      // Exercice sur le DOM : on affiche la page, puis on appelle la fonction exportée par défaut.
+      var racine = document.getElementById('app');
+      racine.innerHTML = page;
+      var m = executerModule(compile);
+      if (typeof m.default !== 'function') {
+        journaliser('info', ['Exporte une fonction par défaut pour voir le résultat : export default function demarrer(racine) { … }']);
+        return Promise.resolve();
+      }
+      return Promise.resolve(m.default(racine));
+    }
     var exportsModule = executerModule(compile);
     var C = exportsModule && exportsModule.default;
     if (KIND === 'js') {
@@ -1034,7 +1089,7 @@
       document.getElementById('app').innerHTML = '<span class="chargement">Rien à afficher : ajoute un <code>export default</code>.</span>';
       return Promise.resolve();
     }
-    return KIND === 'react' ? monterReact(C, {}, {}, true) : monterVue(C, {}, {}, true);
+    return KIND === 'react' ? monterReact(C, {}, {}, true) : monterVue(C, {}, { router: exportsModule.router }, true);
   }
 
   function executer(message) {
@@ -1052,7 +1107,7 @@
           return { resultats: resultats, logs: journal.slice() };
         });
       }
-      return apercu(compile, message.mocks).then(function () {
+      return Promise.resolve().then(function () { return apercu(compile, message.mocks, message.page); }).then(function () {
         signalerHauteur();
         return { ok: true, logs: journal.slice() };
       }, function (e) {

@@ -39,7 +39,7 @@ Depuis Vue 3.4, si l'attribut et la variable ont le même nom, tu peux écrire s
 
 Pour lier plusieurs attributs d'un coup, passe un objet à `v-bind` :
 
-```vue
+```vue demo
 <script setup>
 const attributs = { id: 'champ-email', type: 'email', required: true }
 </script>
@@ -53,7 +53,7 @@ const attributs = { id: 'champ-email', type: 'email', required: true }
 
 `v-on:evenement="gestionnaire"` exécute du code quand l'événement arrive. Le raccourci est `@`.
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -149,7 +149,7 @@ Pour regrouper plusieurs éléments sans ajouter de balise, utilise `<template>`
 
 `v-for` crée un élément pour chaque entrée d'un tableau.
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 

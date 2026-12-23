@@ -22,7 +22,7 @@ export function lancerTests({ kind, code, tests, onPret }) {
     const iframe = creerCadre(kind, 'tests');
     const id = Math.random().toString(36).slice(2);
     let fini = false;
-    let minuteur = setTimeout(() => terminer({ erreurChargement: "L'environnement d'exécution ne se charge pas. Vérifie ta connexion internet, puis réessaie." }), DELAI_CHARGEMENT);
+    let minuteur = setTimeout(() => terminer({ erreurChargement: "L'environnement d'exécution ne se charge pas. Vérifie que le site est ouvert avec « npm run dev », puis réessaie." }), DELAI_CHARGEMENT);
 
     function terminer(r) {
       if (fini) return;
@@ -68,10 +68,11 @@ export class Apercu {
     window.addEventListener('message', this.ecouter);
   }
 
-  afficher(code, mocks) {
+  afficher(code, mocks, page) {
     if (this.iframe) this.iframe.remove();
     this.code = code;
     this.mocks = mocks || null;
+    this.page = page || null;
     this.id = Math.random().toString(36).slice(2);
     this.iframe = creerCadre(this.kind, 'apercu');
     this.cible.appendChild(this.iframe);
@@ -84,7 +85,7 @@ export class Apercu {
     if (m.source !== 'devschool-runner') return;
     if (m.type === 'pret') {
       if (m.erreur) { if (this.onEtat) this.onEtat('erreur', m.erreur); return; }
-      this.iframe.contentWindow.postMessage({ type: 'executer', id: this.id, mode: 'apercu', code: this.code, mocks: this.mocks }, '*');
+      this.iframe.contentWindow.postMessage({ type: 'executer', id: this.id, mode: 'apercu', code: this.code, mocks: this.mocks, page: this.page }, '*');
     } else if (m.type === 'log') {
       if (this.onLog) this.onLog(m);
     } else if (m.type === 'hauteur') {

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier — devSchool</title>
+<link rel="stylesheet" href="../../app/style.css">
+<link rel="stylesheet" href="outils/atelier.css">
+<script>
+  try { var t = localStorage.getItem('devschool:theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
+</head>
+<body style="--couleur:#e8c51c;--sur-couleur:#0b0f14">
+<header class="atelier-entete">
+  <div>
+    <a href="../../index.html#/javascript" id="retour">← Énoncé</a>
+    <h1 id="titre">Atelier</h1>
+  </div>
+  <label class="atelier-choix">Projet
+    <select id="projet"></select>
+  </label>
+  <div class="atelier-versions" role="group" aria-label="Version affichée">
+    <button type="button" class="bouton" data-version="exercices">Mon code</button>
+    <button type="button" class="bouton" data-version="solutions">Solution</button>
+  </div>
+</header>
+<main class="atelier">
+  <section aria-label="Aperçu du projet">
+    <div class="atelier-barre">
+      <h2>Aperçu</h2>
+      <a id="plein" target="_blank" rel="noopener">Ouvrir seul</a>
+    </div>
+    <p class="discret" id="dossier"></p>
+    <iframe id="apercu" title="Aperçu du projet"></iframe>
+  </section>
+  <section aria-label="Tests">
+    <div class="atelier-barre">
+      <h2>Tests</h2>
+      <button type="button" class="bouton bouton-principal" id="relancer">Relancer</button>
+    </div>
+    <div class="resume-tests"><p id="compte">…</p><div class="barre" role="progressbar" aria-label="Tests réussis" aria-valuemin="0" aria-valuemax="100"><span id="barre" style="width:0%"></span></div></div>
+    <div id="bravo" class="bravo" hidden></div>
+    <ol class="tests" id="tests"></ol>
+    <p class="discret">Sauvegarde ton fichier, puis reviens sur cette page : l'aperçu et les tests se relancent tout seuls.</p>
+  </section>
+</main>
+<script type="module" src="outils/atelier.js"></script>
+</body>
+</html>

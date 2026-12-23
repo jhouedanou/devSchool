@@ -261,6 +261,51 @@ export default {
 }
 ```
 
+## Tout essayer ensemble
+
+Dans un vrai projet, chaque composant a son fichier. Ici, l'enfant est écrit dans le même fichier pour que tu puisses l'exécuter.
+
+```vue demo
+<script>
+// L'enfant (normalement : CarteProduit.vue)
+const CarteProduit = {
+  props: { nom: String, prix: Number },
+  emits: ['ajouter'],
+  template: `
+    <article style="border:1px solid #ccc; border-radius:8px; padding:10px; margin-bottom:8px">
+      <b>{{ nom }}</b> — {{ prix }} F
+      <button @click="$emit('ajouter', nom)">Ajouter</button>
+    </article>`,
+}
+</script>
+
+<script setup>
+// Le parent
+import { ref } from 'vue'
+
+const produits = [
+  { id: 1, nom: 'Riz', prix: 4500 },
+  { id: 2, nom: 'Café', prix: 2500 },
+]
+const panier = ref([])
+</script>
+
+<template>
+  <!-- les données descendent (props), les événements remontent (emit) -->
+  <CarteProduit
+    v-for="p in produits"
+    :key="p.id"
+    :nom="p.nom"
+    :prix="p.prix"
+    @ajouter="(nom) => panier.push(nom)"
+  />
+  <p>Panier : {{ panier.join(', ') || 'vide' }}</p>
+</template>
+```
+
+> [!DEFI]
+> Ajoute une prop `stock`. Quand elle vaut 0, désactive le bouton de l'enfant.
+
 ## Pièges fréquents
 
 - **Modifier une prop** : `props.x = ...` est refusé. Copie la prop dans une ref, ou émets un événement.

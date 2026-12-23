@@ -53,4 +53,16 @@ export const tps = [
     niveau: 3,
     composant: charger(() => import('./demos/DemoBlog.vue')),
   },
+  {
+    id: '08-gestion-produits',
+    titre: 'Projet : gestion de produits',
+    niveau: 3,
+    composant: charger(() => import('@tp/08-gestion-produits/GestionProduits.vue')),
+  },
+  {
+    id: '09-tableau-rapide',
+    titre: 'Projet : tableau de 50 000 lignes',
+    niveau: 3,
+    composant: charger(() => import('./demos/DemoTableau.vue')),
+  },
 ]

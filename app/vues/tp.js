@@ -24,19 +24,23 @@ export async function vueTp(main, p, id) {
     <article class="article">
       ${filAriane([{ texte: 'Accueil', lien: '#/' }, { texte: p.titre, lien: `#/${p.id}` }, { texte: `TP ${i + 1}` }])}
       <div class="tp-infos">
-        <span class="etiquette">${icone('tp')}Travaux pratiques ${i + 1} / ${p.tps.length}</span>
+        <span class="etiquette">${icone(t.projet ? 'etoile' : 'tp')}${t.projet ? 'Projet' : 'Travaux pratiques'} ${i + 1} / ${p.tps.length}</span>
         ${niveau(t.niveau || 1)}
         ${t.duree ? html`<span class="duree">${icone('temps')}${duree(t.duree)}</span>` : ''}
       </div>
       <aside class="encadre encadre-note encadre-tp">
         <p class="encadre-titre">Où coder ?</p>
-        <p>Ce TP se fait sur ta machine, dans le dossier <code>tp/${p.id}/</code> du dépôt. Pas encore installé ? Suis le <a href="#/${p.id}/installation">guide d'installation</a>.</p>
+        ${p.atelier ? html`<p>Ouvre le dossier <code>tp/${p.id}/exercices/${t.id}/</code> dans ton éditeur. Garde l'atelier ouvert à côté : il affiche ton projet et relance les tests quand tu reviens dessus. Rien à installer.</p>
+        <p class="hero-actions">
+          <a class="bouton bouton-principal" href="${p.atelier}?projet=${t.id}" target="_blank" rel="noopener">${icone('lecture')}Ouvrir l'atelier</a>
+          <a class="bouton" href="${p.atelier}?projet=${t.id}&version=solutions" target="_blank" rel="noopener">${icone('oeil')}Essayer le résultat attendu</a>
+        </p>` : html`<p>Ce travail se fait sur ta machine, dans le dossier <code>tp/${p.id}/</code> du dépôt. Pas encore installé ? Suis le <a href="#/${p.id}/installation">guide d'installation</a>.</p>`}
         ${lecons.length ? html`<p>Leçon${lecons.length > 1 ? 's' : ''} liée${lecons.length > 1 ? 's' : ''} : ${lecons.map((l, k) => html`${k ? ', ' : ''}<a href="#/${p.id}/lecon/${l.id}">${l.titre}</a>`)}</p>` : ''}
       </aside>
       <div class="prose" id="prose"></div>
       <section class="suite">
         <h2>Tu as fini ?</h2>
-        <p>Quand tous les tests du TP passent dans ton terminal, marque-le comme terminé.</p>
+        <p>${p.atelier ? "Quand tous les tests passent dans l'atelier, le projet est validé tout seul. Tu peux aussi le faire ici." : 'Quand tous les tests du TP passent dans ton terminal, marque-le comme terminé.'}</p>
         <div id="etat-tp"></div>
       </section>
       <nav class="precedent-suivant" aria-label="TP">
@@ -78,7 +82,7 @@ export async function vueInstallation(main, p) {
   <div class="mise-en-page">
     ${sommaire(p, {})}
     <article class="article">
-      ${filAriane([{ texte: 'Accueil', lien: '#/' }, { texte: p.titre, lien: `#/${p.id}` }, { texte: 'Installer les TP' }])}
+      ${filAriane([{ texte: 'Accueil', lien: '#/' }, { texte: p.titre, lien: `#/${p.id}` }, { texte: p.atelier ? 'Travailler sur les projets' : 'Installer les TP' }])}
       <aside class="encadre encadre-astuce">
         <p class="encadre-titre">Avant de commencer</p>
         <p>Clone le dépôt une seule fois : <code>git clone https://github.com/jhouedanou/devSchool.git</code>. Le projet de ce parcours est dans <code>tp/${p.id}/</code>.</p>

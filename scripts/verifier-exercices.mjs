@@ -26,8 +26,7 @@ const parcours = demandes.length ? demandes : catalogue;
 
 const serveur = await demarrerServeur(0);
 const port = serveur.address().port;
-const options = process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: '127.0.0.1,localhost' } } : {};
-const navigateur = await chromium.launch(options);
+const navigateur = await chromium.launch();
 const pages = {};
 
 async function pageRunner(kind) {
@@ -87,7 +86,7 @@ for (const id of parcours) {
   for (const exId of ids) {
     total++;
     const ex = (await import(pathToFileURL(join(RACINE, `content/${id}/exercices/${exId}.js`)))).default;
-    const tests = ex.tests.map((t) => ({ nom: t.nom, src: t.run.toString(), aide: t.aide || '' }));
+    const tests = ex.tests.map((t) => ({ nom: t.nom, src: t.run.toString(), aide: t.aide || '', page: ex.page || '' }));
     const problemes = [];
 
     const sol = await executer(ex.type, ex.solution, tests);

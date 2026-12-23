@@ -1,0 +1,47 @@
+export default [
+  {
+    type: 'unique',
+    question: 'Quelle fonction transforme un objet en texte JSON ?',
+    choix: ['JSON.parse', 'JSON.stringify', 'Object.toText'],
+    reponse: 1,
+    explication: '`stringify` : objet → texte. `parse` : texte → objet.',
+  },
+  {
+    type: 'unique',
+    question: "Qu'affiche ce code ?",
+    code: "localStorage.setItem('ok', false)\nif (localStorage.getItem('ok')) console.log('vrai')\nelse console.log('faux')",
+    langage: 'js',
+    choix: ['vrai', 'faux'],
+    reponse: 0,
+    explication: "Le stockage garde le texte `'false'`. Un texte non vide est « vrai ». Utilise JSON.parse.",
+  },
+  {
+    type: 'unique',
+    question: 'Quel texte est du JSON correct ?',
+    choix: ["{ 'nom': 'Awa' }", '{ "nom": "Awa" }', '{ nom: "Awa" }', '{ "nom": "Awa", }'],
+    reponse: 1,
+    explication: 'Clés et textes entre guillemets doubles, sans virgule finale.',
+  },
+  {
+    type: 'texte',
+    question: 'Complète pour signaler un problème.',
+    code: "if (age < 0) ____ new Error('Âge incorrect')",
+    langage: 'js',
+    acceptees: ['throw'],
+    explication: '`throw` arrête la fonction. L\'erreur remonte jusqu\'au premier `catch`.',
+  },
+  {
+    type: 'unique',
+    question: 'Quand le bloc `finally` est-il exécuté ?',
+    choix: ["Seulement s'il y a une erreur", "Seulement s'il n'y a pas d'erreur", 'Dans tous les cas'],
+    reponse: 2,
+    explication: 'Pratique pour cacher un message « Chargement… », que ça réussisse ou non.',
+  },
+  {
+    type: 'multiple',
+    question: 'Que peux-tu ranger sans risque dans localStorage ?',
+    choix: ['Le thème choisi', 'Un mot de passe', 'Un brouillon de texte', 'Un numéro de carte bancaire'],
+    reponses: [0, 2],
+    explication: 'Tout script de la page peut lire localStorage. Rien de sensible dedans.',
+  },
+];

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le juste prix</title>
+<script src="../../outils/page.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Le juste prix</h1>
+  <p>Un prix est caché entre <b>1</b> et <b>100</b>. Tu as <b id="restants"></b> essais.</p>
+  <form>
+    <input name="essai" type="number" placeholder="Ton prix" autocomplete="off">
+    <button>Proposer</button>
+  </form>
+  <p id="message" role="status"></p>
+  <ol id="historique"></ol>
+  <button id="rejouer" type="button" hidden>Rejouer</button>
+</main>
+<script type="module" src="ecran.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 000 clients</title>
+<script src="../../outils/page.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Clients</h1>
+  <div class="outils">
+    <input id="recherche" type="search" placeholder="Nom ou ville" aria-label="Rechercher">
+    <span id="compte" role="status"></span>
+  </div>
+
+  <!-- La liste virtuelle :
+       #cadre   : la zone qui défile (hauteur fixe)
+       #espace  : aussi haut que TOUTES les lignes, pour avoir la bonne barre de défilement
+       .ligne   : seulement les lignes visibles, placées avec transform -->
+  <div id="cadre" tabindex="0"><div id="espace"></div></div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+export default [
+  {
+    type: 'unique',
+    question: "Une garde de route suffit-elle pour protéger des données privées ?",
+    choix: ['Oui', 'Non, le serveur doit vérifier chaque requête'],
+    reponse: 1,
+    explication: "Le code du navigateur peut être modifié. La garde améliore seulement l'expérience.",
+  },
+  {
+    type: 'unique',
+    question: 'Que devient `VITE_API_KEY` après `npm run build` ?',
+    choix: ['Elle est copiée dans le code public', 'Elle reste secrète sur le serveur', 'Elle est chiffrée'],
+    reponse: 0,
+    explication: 'Toute variable `VITE_` est visible par les visiteurs. Aucun secret dedans.',
+  },
+  {
+    type: 'unique',
+    question: 'Recharger `/produits/7` donne une erreur 404 en production. Pourquoi ?',
+    choix: ["Le serveur doit renvoyer `index.html` pour les adresses inconnues", 'La route est mal nommée', 'Il manque `KeepAlive`'],
+    reponse: 0,
+    explication: "Le routeur vit dans le navigateur. Au rechargement, c'est le serveur qui répond en premier.",
+  },
+  {
+    type: 'texte',
+    question: 'Quel statut HTTP doit déclencher la déconnexion (jeton absent ou expiré) ?',
+    acceptees: ['401'],
+    explication: '401 = pas connecté. 403 = connecté, mais sans le droit.',
+  },
+  {
+    type: 'multiple',
+    question: 'Quelles écritures peuvent exécuter du code venu d\'un utilisateur ?',
+    choix: ['{{ commentaire }}', '<p v-html="commentaire">', '<a :href="siteUtilisateur">'],
+    reponses: [1, 2],
+    explication: "`{{ }}` affiche toujours du texte. `v-html` insère du HTML, et une adresse peut commencer par `javascript:`.",
+  },
+  {
+    type: 'unique',
+    question: 'Quel fichier ne doit pas rester longtemps dans le cache du navigateur ?',
+    choix: ['index.html', 'index-B4x9k2.js', 'logo-a81f.svg'],
+    reponse: 0,
+    explication: "Les autres ont une empreinte dans leur nom : ils changent d'adresse à chaque version.",
+  },
+  {
+    type: 'unique',
+    question: 'Pour un site public où le référencement compte, que choisir ?',
+    choix: ['Une SPA simple', 'Nuxt, avec un rendu côté serveur ou des pages générées', 'Un seul composant géant'],
+    reponse: 1,
+    explication: 'Le HTML arrive complet : il est lisible tout de suite par les moteurs et les visiteurs.',
+  },
+];

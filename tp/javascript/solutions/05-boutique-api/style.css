@@ -1,0 +1,19 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 24px; background: #f3f1ec; color: #22201c; }
+main { max-width: 560px; margin: 0 auto; }
+.outils { display: flex; gap: 8px; flex-wrap: wrap; }
+input, select, button { font: inherit; padding: 9px 12px; border: 1px solid #b9b3a6; border-radius: 8px; background: #fff; }
+input { min-width: 0; }
+#recherche { flex: 1 1 180px; }
+button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+#etat { min-height: 1.5em; color: #6a6457; margin: 12px 0 6px; }
+#etat.erreur { color: #b3261e; }
+ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+ul.attente { opacity: .5; }
+li { display: flex; align-items: center; gap: 12px; background: #fff; padding: 8px 8px 8px 14px; border-radius: 8px; }
+li span { flex: 1; }
+nav { display: flex; align-items: center; gap: 14px; }
+form { margin-top: 28px; padding: 16px; background: #fff; border-radius: 10px; display: grid; gap: 6px; }
+form h2 { margin: 0; font-size: 1.1rem; }
+form label { display: grid; gap: 4px; }
+small { color: #b3261e; min-height: 1.3em; }

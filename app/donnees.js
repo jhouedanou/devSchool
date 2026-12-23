@@ -64,3 +64,15 @@ export function exercice(p, id) {
 export function listeExercices(p) {
   return p.lecons.flatMap((l) => l.exercices.map((id) => ({ id, lecon: l })));
 }
+
+/** Regroupe les leçons par module : [{ titre, lecons }]. Sans champ « module », une seule liste. */
+export function modulesParcours(p) {
+  const modules = [];
+  for (const l of p.lecons) {
+    const titre = l.module || 'Leçons';
+    let m = modules.find((x) => x.titre === titre);
+    if (!m) modules.push(m = { titre, lecons: [] });
+    m.lecons.push(l);
+  }
+  return modules;
+}

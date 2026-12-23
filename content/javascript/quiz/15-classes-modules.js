@@ -1,0 +1,45 @@
+export default [
+  {
+    type: 'unique',
+    question: 'Quand le `constructor` est-il appelé ?',
+    choix: ['À la déclaration de la classe', 'À chaque `new`', 'À chaque appel de méthode'],
+    reponse: 1,
+    explication: '`new Produit(…)` crée un objet, puis appelle `constructor` pour le préparer.',
+  },
+  {
+    type: 'unique',
+    question: 'Que fait le `#` dans `#solde` ?',
+    choix: ['Il rend le champ constant', 'Il rend le champ privé', "C'est un commentaire"],
+    reponse: 1,
+    explication: 'Un champ `#` est accessible seulement depuis le code de la classe.',
+  },
+  {
+    type: 'texte',
+    question: 'Complète pour appeler le constructeur du parent.',
+    code: 'class Admin extends User {\n  constructor(nom) {\n    ____(nom)\n  }\n}',
+    langage: 'js',
+    acceptees: ['super'],
+    explication: '`super(…)` est obligatoire avant d\'utiliser `this` dans une classe qui hérite.',
+  },
+  {
+    type: 'unique',
+    question: "Comment importer un export **nommé** `ttc` ?",
+    choix: ["import ttc from './prix.js'", "import { ttc } from './prix.js'", "require('ttc')"],
+    reponse: 1,
+    explication: 'Accolades pour un export nommé, pas d\'accolades pour `export default`.',
+  },
+  {
+    type: 'unique',
+    question: "Pourquoi séparer `jeu.js` (règles) et `ecran.js` (affichage) ?",
+    choix: ['Pour tester les règles sans navigateur et changer l\'écran librement', 'Pour que le site charge plus vite', 'JavaScript l\'oblige'],
+    reponse: 0,
+    explication: "C'est un choix d'organisation. Le code devient plus simple à tester et à faire évoluer.",
+  },
+  {
+    type: 'unique',
+    question: 'Un getter `get total()` se lit comment ?',
+    choix: ['panier.total()', 'panier.total', 'panier.get(total)'],
+    reponse: 1,
+    explication: 'Un getter se lit comme une propriété, sans parenthèses.',
+  },
+];

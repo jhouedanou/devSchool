@@ -277,6 +277,48 @@ Si le composant a **plusieurs éléments racines**, Vue ne sait pas où mettre l
 > [!NOTE]
 > En Vue 3, `$listeners` n'existe plus : les écouteurs sont dans `$attrs` (sous la forme `onClick`). `class` et `style` font aussi partie de `$attrs`.
 
+## Tout essayer ensemble
+
+```vue demo
+<script>
+import { inject } from 'vue'
+
+// Un cadre réutilisable : il ne connaît pas son contenu
+const Carte = {
+  template: `
+    <section style="border:1px solid #ccc; border-radius:8px; margin-bottom:10px">
+      <header style="background:#f2f2f2; padding:8px"><slot name="titre">Sans titre</slot></header>
+      <div style="padding:10px"><slot>Rien à afficher</slot></div>
+    </section>`,
+}
+
+// Un descendant : il reçoit la monnaie sans passer par des props
+const Prix = {
+  props: { montant: Number },
+  setup: () => ({ monnaie: inject('monnaie') }),
+  template: '<strong>{{ montant }} {{ monnaie }}</strong>',
+}
+</script>
+
+<script setup>
+import { provide, ref } from 'vue'
+
+const monnaie = ref('F CFA')
+provide('monnaie', monnaie)
+</script>
+
+<template>
+  <Carte>
+    <template #titre>Sac de riz</template>
+    Prix : <Prix :montant="4500" />
+  </Carte>
+
+  <Carte /> <!-- sans contenu : les textes par défaut apparaissent -->
+
+  <button @click="monnaie = monnaie === 'F CFA' ? 'francs' : 'F CFA'">Changer la monnaie</button>
+</template>
+```
+
 ## Pièges fréquents
 
 - **Utiliser une variable de l'enfant dans le contenu du slot** : le slot voit les variables du parent. Passe la donnée avec un slot avec portée.

@@ -7,7 +7,7 @@ Le site est **statique** (pas de build). Il lit les fichiers ci-dessous avec `im
 
 ```
 content/
-  catalogue.js                  ← ordre des parcours : ['vue', 'nuxt', 'react', 'laravel']
+  catalogue.js                  ← ordre des parcours : ['javascript', 'vue', 'nuxt', 'react', 'laravel']
   <parcours>/
     index.js                    ← description du parcours (leçons + TP)
     lecons/<id-lecon>.md        ← texte de la leçon (Markdown)
@@ -26,6 +26,9 @@ Vérifications :
 node scripts/verifier-contenu.mjs vue        # structure (rapide, sans navigateur)
 node scripts/verifier-exercices.mjs vue      # exécute chaque exercice dans Chromium
 node scripts/verifier-exercices.mjs vue --exercice=02-compteur
+node scripts/verifier-demos.mjs vue          # exécute les exemples interactifs
+node scripts/verifier-demos.mjs vue --lecon=10-pinia --montrer   # et affiche leur sortie
+node scripts/verifier-projets.mjs            # projets JavaScript (atelier)
 ```
 
 ## 2. `content/<parcours>/index.js`
@@ -40,6 +43,7 @@ export default {
   objectifs: ['Créer des composants…', '…'],   // « À la fin, tu sauras… »
   lecons: [
     {
+      module: 'Les bases',        // facultatif : regroupe les leçons, avec une barre par module
       id: '01-demarrer',          // = nom des fichiers lecons/01-demarrer.md et quiz/01-demarrer.js
       titre: 'Démarrer avec Vue',
       duree: 20,                  // minutes
@@ -55,6 +59,8 @@ export default {
 ```
 
 `niveau` : 1 = facile, 2 = moyen, 3 = avancé.
+
+Deux champs facultatifs : `projet: true` sur un TP affiche « Projet » au lieu de « TP ». `atelier: 'tp/javascript/atelier.html'` sur un parcours indique que ses projets se font sans installation, dans l'atelier.
 
 ## 3. Leçons (`lecons/<id>.md`)
 
@@ -84,6 +90,22 @@ export default {
 
 - Liens internes : `[l'exercice](#/vue/exercice/01-bonjour)`, `[le TP](#/vue/tp/01-compteur)`, `[la leçon](#/vue/lecon/02-reactivite)`.
 - Tableaux Markdown acceptés.
+- `> [!DEFI]` : encadré « À toi de jouer », pour demander à l'élève de modifier l'exemple juste au-dessus.
+
+### Exemples interactifs
+
+Ajoute `demo` après le langage. Le bloc devient un éditeur avec son résultat.
+
+| Bloc | Exécution |
+|------|-----------|
+| ```` ```js demo ```` | Web Worker. `console.log`, `console.table`, `console.time` et `await` direct marchent. Pas de DOM, pas de `import` |
+| ```` ```html demo ```` | iframe isolée : une page avec `<style>` et `<script>` |
+| ```` ```vue demo ```` | un fichier `.vue`, avec Vue Router et Pinia disponibles |
+
+- Ajoute `erreur` (```` ```js demo erreur ````) si l'exemple doit planter : le vérificateur le sait.
+- `fetch('/api/…')` répond avec l'API simulée (`app/runner/api-simulee.js`), sans internet.
+- Une boucle infinie est arrêtée, avec un message clair.
+- Vue : pour écrire plusieurs composants dans un exemple, déclare-les dans le script avec un `template` en texte. Un `<script setup>` vide est ignoré par le compilateur : mets-y au moins un commentaire.
 
 ## 4. Quiz (`quiz/<id-lecon>.js`)
 
@@ -153,9 +175,11 @@ export default {
 | type    | L'élève écrit | Bibliothèques |
 |---------|---------------|---------------|
 | `js`    | un module JS : `export function …` | aucune |
-| `vue`   | un fichier `.vue` complet (`<script setup>`, `<template>`, `<style scoped>`) ; `import { ref } from 'vue'` | Vue 3.5 (pas de Pinia ni Router) |
+| `vue`   | un fichier `.vue` complet (`<script setup>`, `<template>`, `<style scoped>`) ; `import { ref } from 'vue'` | Vue 3.5, `vue-router` et `pinia`. Pinia est neuve à chaque montage. Pour le routeur : `<script> export const router = createRouter({ history: createMemoryHistory(), routes }) </script>` |
 | `nuxt`  | un fichier `.vue` façon Nuxt : **auto-imports** (`ref`, `computed`, `useState`, `useFetch`, `useAsyncData`, `$fetch`, `useRoute`, `navigateTo`, `useHead`, `useSeoMeta`, `createError`…) sans import, aussi dans le template (`$route`, `navigateTo`), `<NuxtLink>` disponible, `lang="ts"` accepté, `await useFetch()` en haut du script accepté ; `query` accepte des refs, `pick` et `transform` marchent | Vue 3.5 + simulation de Nuxt (pas de serveur, pas de plugins) |
 | `react` | un module JSX : `import { useState } from 'react'` + `export default function App() {}` | **React 18.3** (pas de `use`, `useActionState`, `useOptimistic` : garde ces sujets pour les TP locaux en React 19) |
+
+Un exercice `js` peut avoir un champ `page` (du HTML). Il a alors un aperçu : la page est affichée, puis la fonction exportée par défaut est appelée avec l'élément racine.
 
 ### Règles importantes pour les tests
 
@@ -178,6 +202,8 @@ export default {
 | `await t.wait(() => { … })` | réessaie la fonction jusqu'à ce qu'elle ne lève plus d'erreur (1,5 s max) |
 | `t.mockFetch(gestionnaire)` | remplace `fetch`. Objet `{ '/api/users': [...] }` (correspondance par sous-chaîne) ou fonction `(url, init) => données`. Retourne la liste des appels `[{ url, method, body, json }]` |
 | `t.reponse(corps, statut)` | crée une `Response` (pour simuler une erreur 404/500) |
+| `t.api({ latence })` | installe l'API simulée (`/api/produits`…). Retourne la liste des appels |
+| `t.page(html?)` | crée un bloc HTML dans la page de test. Sans argument : le champ `page` de l'exercice |
 | `t.logs` | textes affichés avec `console.log` pendant le test |
 | `t.nuxt` | (type `nuxt`) `t.nuxt.route` (à remplir AVANT `mount` : `t.nuxt.route.params.id = '3'`), `t.nuxt.navigations` (chemins passés à `navigateTo`), `t.nuxt.etats` (refs de `useState`), `t.nuxt.head.title` |
 | `t.document`, `t.window` | DOM de l'iframe |
@@ -222,6 +248,7 @@ Chaque parcours a **un seul projet** de TP, avec de vrais outils :
 
 | Parcours | Projet | Tests |
 |----------|--------|-------|
+| `tp/javascript` | HTML + modules, sans installation | l'atelier, dans le navigateur |
 | `tp/vue` | Vite + Vue 3 | Vitest + Vue Test Utils |
 | `tp/react` | Vite + React 19 | Vitest + Testing Library |
 | `tp/nuxt` | Nuxt 4 | Vitest + @nuxt/test-utils |
@@ -235,3 +262,9 @@ Chaque TP a :
 - une commande pour vérifier que **toutes les solutions passent** les tests.
 
 Dans les énoncés, les chemins sont relatifs au dossier du projet (`tp/vue/`).
+
+### Projets JavaScript (`tp/javascript/`)
+
+- `exercices/<id>/` et `solutions/<id>/` : un `index.html` complet. Sa première balise est `<script src="../../outils/page.js">`, précédée de `api-simulee.js` si le projet appelle une API.
+- `tests/<id>.js` : `export default [{ nom, aide, run: async (t) => { … } }]`. Chaque test ouvre une page neuve.
+- `t` : `expect`, `importer('fichier.js')`, `un(sel)`, `tous(sel)`, `texte(sel)`, `textes(sel)`, `visible(sel)`, `clic(sel)`, `saisir(sel, valeur)`, `envoyer(form)`, `touche(sel, 'Escape')`, `attendre(fn)`, `pause(ms)`, `recharger()`, `appels()`, `panne(oui)`, `fenetre`.

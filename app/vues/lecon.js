@@ -2,6 +2,7 @@ import { html, icone, duree, $ } from '../util.js';
 import { lecon } from '../donnees.js';
 import * as prog from '../progression.js';
 import { rendreMarkdown } from '../markdown.js';
+import { activerDemos } from '../demo.js';
 import { filAriane, sommaire, brancherSommaire, pageErreur, etatQuiz } from './commun.js';
 
 export async function vueLecon(main, p, id) {
@@ -54,6 +55,7 @@ export async function vueLecon(main, p, id) {
 
   const prose = $('#prose', main);
   rendreMarkdown(md, prose);
+  const arreterDemos = activerDemos(prose);
   ajouterTableDesMatieres(prose);
 
   const etat = $('#etat-lecture', main);
@@ -85,7 +87,7 @@ export async function vueLecon(main, p, id) {
   }
 
   const debrancher = brancherSommaire(main, p, { lecon: id });
-  return () => { debrancher(); if (observateur) observateur.disconnect(); };
+  return () => { debrancher(); arreterDemos(); if (observateur) observateur.disconnect(); };
 }
 
 function ajouterTableDesMatieres(prose) {

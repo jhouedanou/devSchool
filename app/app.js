@@ -1,7 +1,8 @@
 // devSchool — point d'entrée : navigation, thème, routeur.
 import { html, $ } from './util.js';
 import { tousLesParcours, parcours } from './donnees.js';
-import { memoriserPage } from './progression.js';
+import { memoriserPage, recharger } from './progression.js';
+import { majBande } from './vues/bande.js';
 import { pageErreur } from './vues/commun.js';
 import { vueAccueil } from './vues/accueil.js';
 import { vueParcours } from './vues/parcours.js';
@@ -73,6 +74,7 @@ async function naviguer() {
     pageErreur(main, 'Impossible de charger cette page', e.message || String(e));
   }
   majNavigation(chemin);
+  majBande(chemin);
   window.scrollTo(0, 0);
 }
 
@@ -131,6 +133,9 @@ document.addEventListener('click', (e) => {
 });
 
 window.addEventListener('hashchange', naviguer);
+// La barre avance dès qu'une étape est validée, ici ou dans l'atelier de projets (autre onglet).
+window.addEventListener('progression', () => majBande((location.hash || '#/').slice(1)));
+window.addEventListener('storage', (e) => { if (recharger(e.key)) naviguer(); });
 brancherTheme();
 construireNavigation().catch((e) => console.error(e));
 naviguer();

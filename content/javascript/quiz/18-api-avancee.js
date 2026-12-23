@@ -1,0 +1,56 @@
+export default [
+  {
+    type: 'unique',
+    question: "Pourquoi annuler la recherche précédente quand l'utilisateur continue à taper ?",
+    choix: ['Pour qu\'une vieille réponse ne remplace pas la nouvelle', 'Parce que `fetch` accepte une seule requête à la fois', 'Pour vider le cache'],
+    reponse: 0,
+    explication: 'Rien ne garantit que les réponses arrivent dans l\'ordre des demandes.',
+  },
+  {
+    type: 'multiple',
+    question: 'Après quelles réponses est-il utile de réessayer ?',
+    choix: ['503', '404', 'réseau coupé', '422', '429'],
+    reponses: [0, 2, 4],
+    explication: '404 et 422 donneront le même résultat : la demande elle-même est en cause.',
+  },
+  {
+    type: 'unique',
+    question: 'Pourquoi doubler la pause entre deux essais ?',
+    choix: ['Pour laisser le serveur récupérer', 'Pour respecter une règle de `fetch`', "Pour que l'utilisateur parte"],
+    reponse: 0,
+    explication: 'Des milliers de clients qui insistent sans pause empêchent un serveur fatigué de repartir.',
+  },
+  {
+    type: 'texte',
+    question: "Complète l'en-tête qui envoie le jeton.",
+    code: 'headers: { ____: `Bearer ${jeton}` }',
+    langage: 'js',
+    acceptees: ['authorization', "'authorization'"],
+    explication: "L'en-tête standard est `Authorization: Bearer <jeton>`.",
+  },
+  {
+    type: 'unique',
+    question: 'Quelle est la bonne suite pour une mise à jour optimiste ?',
+    choix: [
+      "Garder l'ancien état, changer l'écran, envoyer, revenir en arrière si échec",
+      "Envoyer, attendre, changer l'écran",
+      "Changer l'écran, ne rien envoyer",
+    ],
+    reponse: 0,
+    explication: "L'utilisateur voit le résultat immédiatement. Sans copie de l'ancien état, impossible de revenir.",
+  },
+  {
+    type: 'unique',
+    question: 'Pourquoi ranger la promesse dans le cache plutôt que le résultat ?',
+    choix: ['Deux demandes au même moment partagent une seule requête', 'Une promesse prend moins de place', 'Le JSON ne peut pas être rangé'],
+    reponse: 0,
+    explication: "La promesse existe dès le départ de la requête. Le résultat, lui, n'arrive que plus tard.",
+  },
+  {
+    type: 'unique',
+    question: 'Quel nom a l\'erreur d\'une requête annulée avec `controleur.abort()` ?',
+    choix: ['NetworkError', 'AbortError', 'CancelError'],
+    reponse: 1,
+    explication: "Teste `erreur.name === 'AbortError'` pour ne pas afficher un message de panne.",
+  },
+];

@@ -1,0 +1,22 @@
+/* Page de l'atelier. Le reste du style vient de app/style.css. */
+.atelier-entete { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 24px; padding: 18px 24px; border-bottom: 1px solid var(--bordure); background: var(--surface); }
+.atelier-entete > div:first-child { flex: 1 1 260px; }
+.atelier-entete a { font-size: .9rem; }
+.atelier-entete h1 { margin: 2px 0 0; font-size: 1.5rem; }
+.atelier-choix { display: grid; gap: 4px; font-size: .84rem; color: var(--discret); }
+.atelier-choix select { font: 500 .95rem var(--police); padding: 9px 12px; border-radius: 10px; border: 1px solid var(--bordure-forte); background: var(--surface); color: var(--texte); max-width: 100%; }
+.atelier-versions { display: flex; }
+.atelier-versions .bouton:first-child { border-radius: 10px 0 0 10px; }
+.atelier-versions .bouton:last-child { border-radius: 0 10px 10px 0; border-left: 0; }
+.atelier-versions .bouton[aria-pressed="true"] { background: var(--couleur); color: var(--sur-couleur); border-color: var(--couleur); }
+.atelier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; padding: 24px; width: 100%; max-width: 1500px; margin: 0 auto; }
+.atelier-barre { display: flex; align-items: center; justify-content: space-between; min-height: 42px; margin-bottom: 8px; }
+.atelier-barre h2 { margin: 0; }
+#apercu { width: 100%; height: 640px; border: 1px solid var(--bordure); border-radius: var(--rayon); background: #fff; }
+.test.attente { opacity: .55; }
+.tests { margin-bottom: 16px !important; }
+@media (max-width: 960px) {
+  .atelier { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+  .atelier-entete { padding: 14px 16px; }
+  #apercu { height: 460px; }
+}

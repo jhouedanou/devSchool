@@ -241,6 +241,41 @@ export const useCommandeStore = defineStore('commande', () => {
 > [!TIP]
 > Les Vue DevTools ont un onglet Pinia : tu y vois chaque store, son state et l'historique des actions. Tu peux même modifier le state à la main.
 
+## Essaie : un panier partagé
+
+Le bouton et le compteur sont deux composants séparés. Aucun ne parle à l'autre : ils passent par le store.
+
+```vue demo
+<script setup>
+import { computed, ref } from 'vue'
+import { defineStore } from 'pinia'
+
+// Normalement : src/stores/panier.js
+const usePanierStore = defineStore('panier', () => {
+  const articles = ref([])
+  const total = computed(() => articles.value.reduce((s, a) => s + a.prix, 0))
+  function ajouter(produit) { articles.value.push(produit) }
+  function vider() { articles.value = [] }
+  return { articles, total, ajouter, vider }
+})
+
+const EnTete = {
+  setup: () => ({ panier: usePanierStore() }),
+  template: `<p>🛒 {{ panier.articles.length }} article(s) — <b>{{ panier.total }} F</b>
+    <button @click="panier.vider()">Vider</button></p>`,
+}
+const Boutique = {
+  setup: () => ({ panier: usePanierStore(), produits: [{ nom: 'Riz', prix: 4500 }, { nom: 'Café', prix: 2500 }] }),
+  template: `<button v-for="p in produits" :key="p.nom" @click="panier.ajouter(p)">{{ p.nom }} ({{ p.prix }} F)</button>`,
+}
+</script>
+
+<template>
+  <EnTete />
+  <Boutique />
+</template>
+```
+
 ## Pièges fréquents
 
 - **Oublier `app.use(createPinia())`** : erreur « getActivePinia() was called but there was no active Pinia ».
@@ -262,4 +297,4 @@ export const useCommandeStore = defineStore('commande', () => {
 
 ## Pour pratiquer
 
-Le runner du navigateur n'inclut pas Pinia : cette leçon n'a pas d'exercice en ligne. Passe au TP [Panier avec Pinia](#/vue/tp/06-panier-pinia) : un panier partagé entre plusieurs composants, avec ses tests.
+Fais l'exercice [Un store de favoris](#/vue/exercice/10-favoris), puis le TP [Panier avec Pinia](#/vue/tp/06-panier-pinia) : un panier partagé entre plusieurs composants, avec ses tests.

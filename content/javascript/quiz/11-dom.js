@@ -1,0 +1,47 @@
+export default [
+  {
+    type: 'unique',
+    question: "Que donne `document.querySelector('.absent')` si aucun élément ne correspond ?",
+    choix: ['undefined', 'null', 'Une erreur', 'Un tableau vide'],
+    reponse: 1,
+    explication: '`querySelector` donne `null`. `querySelectorAll` donne une liste vide.',
+  },
+  {
+    type: 'unique',
+    question: "Comment afficher sans risque un commentaire écrit par un utilisateur ?",
+    choix: ['p.innerHTML = commentaire', 'p.textContent = commentaire', 'p.outerHTML = commentaire'],
+    reponse: 1,
+    explication: '`textContent` affiche tout comme du texte. `innerHTML` exécuterait du code caché dans le commentaire.',
+  },
+  {
+    type: 'texte',
+    question: "Complète pour ajouter la classe si elle est absente, et l'enlever si elle est présente.",
+    code: "menu.classList.____('ouvert')",
+    langage: 'js',
+    acceptees: ['toggle'],
+    explication: '`toggle` bascule. `add` ajoute toujours, `remove` enlève toujours.',
+  },
+  {
+    type: 'unique',
+    question: 'Quel sélecteur trouve `<div id="menu">` ?',
+    choix: ["querySelector('menu')", "querySelector('.menu')", "querySelector('#menu')"],
+    reponse: 2,
+    explication: '`#` pour un id, `.` pour une classe, rien pour une balise.',
+  },
+  {
+    type: 'unique',
+    question: 'Pourquoi ce code lève-t-il une erreur ?',
+    code: "document.querySelectorAll('li').map((li) => li.textContent)",
+    langage: 'js',
+    choix: ["`querySelectorAll` ne rend pas un vrai tableau", '`textContent` n\'existe pas', 'Il manque un `await`'],
+    reponse: 0,
+    explication: "C'est une NodeList : elle a `forEach`, mais pas `map`. Écris `[...liste].map(…)`.",
+  },
+  {
+    type: 'multiple',
+    question: 'Quelles étapes créent un élément visible dans la page ?',
+    choix: ["document.createElement('li')", "li.textContent = 'Riz'", 'liste.append(li)', "document.querySelector('li')"],
+    reponses: [0, 1, 2],
+    explication: 'Créer, remplir, accrocher. Sans `append`, l\'élément existe mais n\'est pas dans la page.',
+  },
+];

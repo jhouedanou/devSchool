@@ -15,7 +15,7 @@
 - l'état change → le champ affiche la nouvelle valeur ;
 - l'utilisateur tape → l'état change.
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -39,7 +39,7 @@ const prenom = ref('')
 
 ## Texte et zone de texte
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -61,7 +61,7 @@ const message = ref('')
 
 ### Une case seule : un booléen
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -81,7 +81,7 @@ const accepte = ref(false)
 
 Si plusieurs cases partagent le même `v-model` relié à un **tableau**, le tableau contient la `value` des cases cochées.
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -102,7 +102,7 @@ Pour une valeur qui n'est pas une chaîne, utilise `:value` : `:value="produit.i
 
 Chaque bouton a sa `value`. La ref prend la valeur du bouton choisi.
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -118,7 +118,7 @@ const livraison = ref('standard')
 
 ## Liste déroulante (select)
 
-```vue
+```vue demo
 <script setup>
 import { ref } from 'vue'
 
@@ -164,7 +164,7 @@ Avec l'attribut `multiple`, la ref doit être un tableau : `<select v-model="cho
 
 Un `<label for="...">` doit pointer vers l'`id` du champ. Si le composant est utilisé plusieurs fois, l'`id` doit être unique. `useId()` (Vue 3.5) génère un identifiant unique.
 
-```vue
+```vue demo
 <script setup>
 import { ref, useId } from 'vue'
 
@@ -216,7 +216,7 @@ Avec `@submit`, l'envoi marche aussi avec la touche Entrée dans un champ.
 
 Les erreurs dépendent des valeurs du formulaire : c'est une valeur dérivée, donc un `computed`.
 
-```vue
+```vue demo
 <script setup>
 import { reactive, ref, computed } from 'vue'
 

@@ -1,0 +1,52 @@
+export default [
+  {
+    type: 'unique',
+    question: 'Que fait `fetch` si le serveur répond 404 ?',
+    choix: ['Il lève une erreur', 'Il retourne une réponse avec `ok` à `false`', 'Il réessaie tout seul'],
+    reponse: 1,
+    explication: '`fetch` lève une erreur seulement si la requête n\'aboutit pas (réseau). Teste toujours `reponse.ok`.',
+  },
+  {
+    type: 'unique',
+    question: 'Quelle méthode modifie seulement une partie d\'un élément ?',
+    choix: ['POST', 'PUT', 'PATCH', 'GET'],
+    reponse: 2,
+    explication: '`PATCH` change ce que tu envoies. `PUT` remplace tout l\'élément.',
+  },
+  {
+    type: 'texte',
+    question: "Complète pour envoyer l'objet au serveur.",
+    code: "fetch('/api/produits', {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: ____(produit),\n})",
+    langage: 'js',
+    acceptees: ['JSON.stringify'],
+    explication: 'Le corps d\'une requête est du texte. `JSON.stringify` transforme l\'objet.',
+  },
+  {
+    type: 'unique',
+    question: 'Pourquoi faut-il deux `await` pour lire du JSON ?',
+    choix: ['Un pour la réponse, un pour lire son contenu', 'Pour être plus sûr', "Le deuxième est facultatif"],
+    reponse: 0,
+    explication: 'Les en-têtes arrivent en premier. Le contenu est lu ensuite, et `json()` rend aussi une promesse.',
+  },
+  {
+    type: 'unique',
+    question: 'Quel statut signifie « créé » ?',
+    choix: ['200', '201', '204', '301'],
+    reponse: 1,
+    explication: '201 suit un POST réussi. 204 veut dire « réussi, rien à renvoyer ».',
+  },
+  {
+    type: 'multiple',
+    question: 'Quels états un écran connecté à une API doit-il prévoir ?',
+    choix: ['Chargement', 'Erreur', 'Résultat vide', 'Résultat', 'Mode nuit'],
+    reponses: [0, 1, 2, 3],
+    explication: 'Le cas « vide » est le plus souvent oublié.',
+  },
+  {
+    type: 'unique',
+    question: 'Une erreur CORS se corrige où ?',
+    choix: ['Sur le serveur', 'Dans le `fetch`', 'Dans le HTML'],
+    reponse: 0,
+    explication: "C'est le serveur qui autorise ou non ton site, avec un en-tête de réponse.",
+  },
+];
